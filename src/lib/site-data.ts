@@ -53,8 +53,8 @@ export const siteConfig = {
   tagline: "Tahoe's Premier Wedding DJ — I DJ Events",
   domain: "idj.events",
   siteUrl: "https://www.idj.events",
-  phone: "775-233-6501",
-  phoneHref: "tel:+17752336501",
+  phone: "775-525-6832",
+  phoneHref: "tel:+17755256832",
   email: "booking@idj.events",
   emailHref: "mailto:booking@idj.events",
   serviceArea: "Lake Tahoe, Reno, and beyond",
@@ -104,7 +104,7 @@ export const pageSeo = {
   contact: {
     title: "Book Your Wedding DJ",
     description:
-      "Request a quote for your Lake Tahoe wedding DJ. Share your date, venue & vision — call 775-233-6501 or email booking@idj.events. We respond quickly.",
+      "Request a quote for your Lake Tahoe wedding DJ. Share your date, venue & vision — call 775-525-6832 or email booking@idj.events. We respond quickly.",
     path: "/contact",
   },
   blog: {

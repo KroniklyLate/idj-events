@@ -228,7 +228,7 @@ def regenerate_business_cards(mark_master: Image.Image) -> None:
     d.text((280, 168), "I DJ Events", font=fonts["title"], fill=gold)
     d.text((280, 230), "Clint Davidson", font=fonts["name"], fill=gold_deep)
     d.text((280, 284), "TAHOE'S PREMIER WEDDING DJ", font=fonts["small"], fill=gold)
-    d.text((280, 358), "775-233-6501", font=fonts["body"], fill=gold_deep)
+    d.text((280, 358), "775-525-6832", font=fonts["body"], fill=gold_deep)
     d.text((280, 398), "booking@idj.events", font=fonts["body"], fill=gold_deep)
     d.text((280, 438), "idj.events", font=fonts["body"], fill=gold_deep)
     d.text((280, 486), "LAKE TAHOE · RENO · BEYOND", font=fonts["tiny"], fill=gold)

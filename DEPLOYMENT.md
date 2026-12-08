@@ -78,7 +78,7 @@ git push -u origin main
 - [ ] All pages work on mobile
 - [ ] Contact form creates a lead in IDJ Ops (or falls back to email)
 - [ ] Calendar page loads public events from ops.idj.events
-- [ ] Phone link works on mobile (775-233-6501)
+- [ ] Phone link works on mobile (775-525-6832)
 
 ## Optional next steps
 

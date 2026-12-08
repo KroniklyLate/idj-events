@@ -74,7 +74,7 @@ function businessCardFrontSvg() {
   <text x="280" y="210" fill="${gold}" font-family="Georgia, serif" font-size="54" font-weight="600">I DJ Events</text>
   <text x="280" y="258" fill="${goldDeep}" font-family="Georgia, serif" font-size="34" font-weight="500">${ownerName}</text>
   <text x="280" y="300" fill="${gold}" font-family="Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="4">TAHOE'S PREMIER WEDDING DJ</text>
-  <text x="280" y="380" fill="${goldDeep}" font-family="Arial, sans-serif" font-size="22" font-weight="600">775-233-6501</text>
+  <text x="280" y="380" fill="${goldDeep}" font-family="Arial, sans-serif" font-size="22" font-weight="600">775-525-6832</text>
   <text x="280" y="420" fill="${goldDeep}" font-family="Arial, sans-serif" font-size="22">booking@idj.events</text>
   <text x="280" y="460" fill="${goldDeep}" font-family="Arial, sans-serif" font-size="18">idj.events</text>
   <text x="280" y="500" fill="${gold}" font-family="Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2">LAKE TAHOE · RENO · BEYOND</text>
@@ -226,7 +226,7 @@ async function exportBusinessCardFront() {
       <text x="280" y="210" fill="${gold}" font-family="Georgia, serif" font-size="54" font-weight="600">I DJ Events</text>
       <text x="280" y="258" fill="${goldDeep}" font-family="Georgia, serif" font-size="34" font-weight="500">${ownerName}</text>
       <text x="280" y="300" fill="${gold}" font-family="Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="4">TAHOE'S PREMIER WEDDING DJ</text>
-      <text x="280" y="380" fill="${goldDeep}" font-family="Arial, sans-serif" font-size="22" font-weight="600">775-233-6501</text>
+      <text x="280" y="380" fill="${goldDeep}" font-family="Arial, sans-serif" font-size="22" font-weight="600">775-525-6832</text>
       <text x="280" y="420" fill="${goldDeep}" font-family="Arial, sans-serif" font-size="22">booking@idj.events</text>
       <text x="280" y="460" fill="${goldDeep}" font-family="Arial, sans-serif" font-size="18">idj.events</text>
       <text x="280" y="500" fill="${gold}" font-family="Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2">LAKE TAHOE · RENO · BEYOND</text>
