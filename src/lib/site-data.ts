@@ -86,7 +86,7 @@ export const pageSeo = {
   packages: {
     title: "Lake Tahoe Wedding DJ Packages",
     description:
-      "Six wedding DJ packages for Lake Tahoe & Reno from $1,500–$4,000 with clear hours, multi-zone audio, lighting & add-ons — photo booth, silent disco & more.",
+      "Six wedding DJ packages for Lake Tahoe & Reno with clear hours, multi-zone audio, lighting & add-ons — photo booth, silent disco & more. Call for price.",
     path: "/packages",
   },
   services: {
@@ -205,7 +205,6 @@ export const services = [
 
 export type Package = {
   name: string;
-  price: number;
   slug: string;
   hours: string;
   zones: string;
@@ -216,7 +215,6 @@ export type Package = {
 export const packages: Package[] = [
   {
     name: "Starter Package",
-    price: 1500,
     slug: "starter",
     hours: "4 hours",
     zones: "1 zone",
@@ -230,7 +228,6 @@ export const packages: Package[] = [
   },
   {
     name: "Step It Up Package",
-    price: 2000,
     slug: "step-it-up",
     hours: "5 hours",
     zones: "1 zone",
@@ -246,7 +243,6 @@ export const packages: Package[] = [
   },
   {
     name: "Take the Leap Package",
-    price: 2500,
     slug: "take-the-leap",
     hours: "6 hours",
     zones: "2 zones",
@@ -264,7 +260,6 @@ export const packages: Package[] = [
   },
   {
     name: "Forever Package",
-    price: 3000,
     slug: "forever",
     hours: "7 hours",
     zones: "2–3 zones",
@@ -280,7 +275,6 @@ export const packages: Package[] = [
   },
   {
     name: "The I Do Package",
-    price: 3500,
     slug: "the-i-do",
     hours: "8 hours",
     zones: "3 zones",
@@ -295,7 +289,6 @@ export const packages: Package[] = [
   },
   {
     name: "Till The End Package",
-    price: 4000,
     slug: "till-the-end",
     hours: "8–9 hours",
     zones: "3+ zones",
@@ -311,80 +304,64 @@ export const packages: Package[] = [
   },
 ];
 
-/** Priced entertainment products sold directly by I DJ Events */
+/** Entertainment add-ons sold directly by I DJ Events */
 export type EntertainmentAddOn = {
   name: string;
-  price: number | null;
-  priceLabel?: string;
   description?: string;
 };
 
 export const entertainmentAddOns: EntertainmentAddOn[] = [
   {
     name: "Additional hour",
-    price: 300,
     description: "Extend your coverage beyond the package hours.",
   },
   {
     name: "Additional zone / sound system",
-    price: 300,
     description: "Extra audio setup for a separate ceremony, cocktail, or after-party area.",
   },
   {
     name: "Photo booth",
-    price: 650,
     description:
       "3–4 hours of booth time with attendant, instant prints and/or digital sharing, and a basic prop set.",
   },
   {
     name: "Photo booth backdrop upgrade",
-    price: 200,
     description: "Premium backdrop plus expanded props for your booth.",
   },
   {
     name: "Custom monogram / gobo",
-    price: 250,
     description: "Project your names, initials, or custom design on the dance floor or wall.",
   },
   {
     name: "Video projection",
-    price: 400,
     description: "Screen or wall projection for slideshows, welcome videos, or special moments.",
   },
   {
     name: "Personalized song for the couple",
-    price: 400,
     description: "A custom song created for your first dance, ceremony, or grand entrance.",
   },
   {
     name: "After-party DJ set",
-    price: 1000,
     description: "2 hours of after-party DJ coverage with an additional sound system.",
   },
   {
     name: "Silent disco — 50 headphones",
-    price: 600,
     description: "Silent disco setup with up to 50 headphones within your package hours.",
   },
   {
     name: "Silent disco — 100 headphones",
-    price: 750,
     description: "Silent disco setup with up to 100 headphones within your package hours.",
   },
   {
     name: "After-party silent disco (50 headphones)",
-    price: 1600,
     description: "2-hour after-party silent disco with 50 headphones and DJ set.",
   },
   {
     name: "After-party silent disco (100 headphones)",
-    price: 1700,
     description: "2-hour after-party silent disco with 100 headphones and DJ set.",
   },
   {
     name: "Live acoustic ceremony / cocktail",
-    price: null,
-    priceLabel: "Ask for quote",
     description:
       "Live acoustic guitar (and optional cocktail performance) for vows and processional — available on request.",
   },
@@ -403,9 +380,7 @@ export const vendorPartners = [
 
 /** @deprecated Use entertainmentAddOns and vendorPartners */
 export const addOnServices = [
-  ...entertainmentAddOns.map((a) =>
-    a.price != null ? `${a.name} — $${a.price.toLocaleString("en-US")}` : `${a.name} — ${a.priceLabel}`,
-  ),
+  ...entertainmentAddOns.map((a) => `${a.name} — Call for price`),
   ...vendorPartners,
 ];
 
@@ -515,7 +490,7 @@ export const faqs = [
   {
     question: "Can we customize a package?",
     answer:
-      "Absolutely. Every wedding is unique. Reach out with your vision and we'll tailor a package that fits your venue, guest count, and timeline. Additional hours are $300 each, and extra sound zones are $300.",
+      "Absolutely. Every wedding is unique. Reach out with your vision and we'll tailor a package that fits your venue, guest count, and timeline. Call 775-525-6832 for pricing on additional hours and extra sound zones.",
   },
   {
     question: "Do you handle ceremony and reception?",
@@ -540,6 +515,6 @@ export const faqs = [
   {
     question: "Do you offer photo booths, silent disco, or live acoustic?",
     answer:
-      "Yes. Photo booth, monogram/gobo, video projection, after-party, and silent disco packages are available as priced add-ons. Live acoustic for ceremony or cocktail hour is available on request — ask for a quote.",
+      "Yes. Photo booth, monogram/gobo, video projection, after-party, and silent disco packages are available as add-ons — call 775-525-6832 for pricing. Live acoustic for ceremony or cocktail hour is available on request — ask for a quote.",
   },
 ];

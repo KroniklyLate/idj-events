@@ -142,7 +142,7 @@ export function ContactForm() {
 
   const packageOptions = packages.map((pkg) => ({
     value: pkg.slug,
-    label: `${pkg.name} — $${pkg.price.toLocaleString()}`,
+    label: `${pkg.name} — Call for price`,
   }));
 
   return (

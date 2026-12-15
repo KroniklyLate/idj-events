@@ -58,7 +58,7 @@ export default function HomePage() {
         <div className="mt-16 flex flex-wrap justify-center gap-6">
           {[
             { label: "Service Area", value: siteConfig.serviceArea },
-            { label: "Starting at", value: "$1,500" },
+            { label: "Packages", value: "Call for price" },
             { label: "Travel", value: siteConfig.travelNote },
           ].map((stat) => (
             <div
@@ -69,7 +69,13 @@ export default function HomePage() {
                 {stat.label}
               </p>
               <p className="mt-1 font-display text-lg font-semibold text-navy-900">
-                {stat.value}
+                {stat.value === "Call for price" ? (
+                  <a href={siteConfig.phoneHref} className="transition hover:underline">
+                    {stat.value}
+                  </a>
+                ) : (
+                  stat.value
+                )}
               </p>
             </div>
           ))}
@@ -115,7 +121,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Packages"
-            title="Clear pricing for every reception size"
+            title="Packages for every reception size"
             description="Six packages from Starter to Till The End — three highlights below. See the full lineup for hours, zones, lighting, and guest-count guidance."
           />
 
@@ -251,7 +257,7 @@ export default function HomePage() {
                 Weddings &amp; receptions
               </p>
               <h2 className="mt-2 font-display text-2xl font-semibold text-navy-900 sm:text-3xl">
-                Tahoe packages start at $1,500
+                Tahoe packages — call for price
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
                 Ceremony sound, MC hosting, lighting, and reception energy —

@@ -15,8 +15,6 @@ export function getStructuredDataGraph() {
       "@type": "Offer",
       position: index + 1,
       url: absoluteUrl("/packages"),
-      price: pkg.price,
-      priceCurrency: "USD",
       itemOffered: {
         "@type": "Service",
         name: pkg.name,
@@ -50,7 +48,6 @@ export function getStructuredDataGraph() {
         logo: absoluteUrl(brandAssets.mark512),
         telephone: siteConfig.phone,
         email: siteConfig.email,
-        priceRange: "$1500-$4000",
         currenciesAccepted: "USD",
         paymentAccepted: "Cash, Credit Card, Check",
         founder: {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CallForPrice } from "@/components/CallForPrice";
 import { CTABanner } from "@/components/CTABanner";
 import { PageBackground } from "@/components/PageBackground";
 import { PageHero } from "@/components/PageHero";
@@ -17,14 +18,6 @@ import {
 
 export const metadata: Metadata = createPageMetadata("services");
 
-function formatAddOnPrice(price: number | null, priceLabel?: string) {
-  if (price == null) return priceLabel ?? "Ask for quote";
-  return price.toLocaleString("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  });
-}
 
 export default function ServicesPage() {
   return (
@@ -123,7 +116,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Entertainment Add-Ons"
-            title="Production extras with clear pricing"
+            title="Production extras for your celebration"
             description="Browse popular upgrades — full details and package tiers live on our packages page."
           />
           <div className="mt-12 flex flex-wrap justify-center gap-4">
@@ -135,7 +128,7 @@ export default function ServicesPage() {
                 <div className="flex items-start justify-between gap-3">
                   <p className="font-semibold text-navy-900">{addOn.name}</p>
                   <p className="shrink-0 text-sm font-bold text-lake-700">
-                    {formatAddOnPrice(addOn.price, addOn.priceLabel)}
+                    <CallForPrice />
                   </p>
                 </div>
               </div>
@@ -143,7 +136,7 @@ export default function ServicesPage() {
           </div>
           <div className="mt-8 text-center">
             <Link href="/packages" className="link-on-image text-sm">
-              See full add-on menu & pricing →
+              See full add-on menu →
             </Link>
           </div>
         </div>

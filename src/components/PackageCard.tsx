@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Package } from "@/lib/site-data";
+import { CallForPrice } from "@/components/CallForPrice";
 
 type PackageCardProps = {
   pkg: Package;
@@ -7,12 +8,6 @@ type PackageCardProps = {
 };
 
 export function PackageCard({ pkg, compact = false }: PackageCardProps) {
-  const formattedPrice = pkg.price.toLocaleString("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  });
-
   return (
     <article
       className={`glass-panel relative flex h-full flex-col p-6 transition hover:-translate-y-1 sm:p-8 ${
@@ -30,7 +25,7 @@ export function PackageCard({ pkg, compact = false }: PackageCardProps) {
           {pkg.name}
         </h3>
         <p className="mt-2 font-display text-3xl font-bold text-lake-700">
-          {formattedPrice}
+          <CallForPrice />
         </p>
         <p className="mt-2 text-sm font-medium text-slate-600">
           {pkg.hours} · {pkg.zones}

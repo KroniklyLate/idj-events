@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CallForPrice } from "@/components/CallForPrice";
 import { CTABanner } from "@/components/CTABanner";
 import { PackageCard } from "@/components/PackageCard";
 import { PageBackground } from "@/components/PageBackground";
@@ -17,14 +18,6 @@ import {
 
 export const metadata: Metadata = createPageMetadata("packages");
 
-function formatAddOnPrice(price: number | null, priceLabel?: string) {
-  if (price == null) return priceLabel ?? "Ask for quote";
-  return price.toLocaleString("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  });
-}
 
 export default function PackagesPage() {
   return (
@@ -51,7 +44,8 @@ export default function PackagesPage() {
             ))}
           </div>
           <p className="text-on-image mx-auto mt-10 max-w-2xl text-center text-sm text-white">
-            Additional hour: $300 · Additional sound zone: $300. One wedding per
+            Additional hour: <CallForPrice className="underline" /> · Additional
+            sound zone: <CallForPrice className="underline" />. One wedding per
             day. Setup and breakdown included.
           </p>
         </div>
@@ -87,7 +81,7 @@ export default function PackagesPage() {
           <SectionHeading
             eyebrow="Entertainment Add-Ons"
             title="Upgrade your celebration"
-            description="Photo booth, silent disco, monogram lighting, after-party coverage, and more — priced clearly so you can plan with confidence."
+            description="Photo booth, silent disco, monogram lighting, after-party coverage, and more — call for price on any add-on."
           />
 
           <div className="mt-12 flex flex-wrap justify-center gap-4">
@@ -105,7 +99,7 @@ export default function PackagesPage() {
                   )}
                 </div>
                 <p className="shrink-0 font-display text-lg font-bold text-lake-700">
-                  {formatAddOnPrice(addOn.price, addOn.priceLabel)}
+                  <CallForPrice />
                 </p>
               </div>
             ))}
