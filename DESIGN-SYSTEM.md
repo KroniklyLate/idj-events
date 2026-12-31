@@ -1,0 +1,104 @@
+# I DJ Events design system (preview)
+
+Lightweight token spec for idj.events. Reuse this file on the owner's other sites: keep the **global** ramps, swap only the **brand** layer.
+
+This preview applies the spec to the home page, public calendar, and contact form. Other routes inherit shared header, footer, and panel tokens where needed for consistency.
+
+## Sources
+
+| Concern | Primary reference |
+| --- | --- |
+| Usability, tap targets, focus, contrast | Apple Human Interface Guidelines |
+| 4px base, global + brand token layers | Microsoft Fluent 2 |
+| 8px rhythm, four surface levels | Atlassian Design |
+| Spacing tokens, reading type | IBM Carbon |
+| Responsive layout | Google Material 3 |
+| Grid / max content width | Ant Design |
+
+One spacing scale only: **4px base**, with **8px** as the default rhythm. Do not mix in a second ramp.
+
+## Token layers
+
+1. **Global** (`src/styles/tokens.css`): spacing, type, line height, radius, surfaces, borders, focus, tap size. Site-agnostic.
+2. **Brand**: navy, lake, and gold already used on idj.events, plus Cormorant Garamond (display) and Source Sans 3 (UI/body). Brand hues stay; a lighter step is used only when the original shade fails contrast on dark surfaces.
+
+Tokens are plain CSS custom properties, imported into `src/app/globals.css`, and mapped into Tailwind v4 `@theme` so utilities (`bg-surface-2`, `text-gold-400`, `text-base`) resolve to the same values.
+
+## Spacing ramp
+
+| Token | rem | px |
+| --- | --- | --- |
+| `--ds-space-1` | 0.25 | 4 |
+| `--ds-space-2` | 0.5 | 8 |
+| `--ds-space-3` | 0.75 | 12 |
+| `--ds-space-4` | 1 | 16 |
+| `--ds-space-5` | 1.25 | 20 |
+| `--ds-space-6` | 1.5 | 24 |
+| `--ds-space-8` | 2 | 32 |
+| `--ds-space-10` | 2.5 | 40 |
+| `--ds-space-12` | 3 | 48 |
+| `--ds-space-16` | 4 | 64 |
+| `--ds-space-20` | 5 | 80 |
+| `--ds-space-24` | 6 | 96 |
+
+Tailwind spacing stays on the same 4px base (`--spacing: 0.25rem`). Prefer 8 / 16 / 24 / 32 / 48 / 64 for stacks and sections.
+
+Content grid: max width `72rem` (Ant-style centered container), page padding 16 / 24 / 32 at default / `sm` / `lg`.
+
+## Type scale
+
+Visible text never goes below **12px**. Body copy and form inputs are **16px**.
+
+| Role | Size | Line height |
+| --- | --- | --- |
+| Caption / eyebrow / legal | 12px | 1.4 |
+| Compact UI / nav | 14px | 1.45 |
+| Body, labels, inputs, buttons | 16px | 1.5 |
+| Lead | 18px | 1.5 |
+| Title sm | 20–24px | 1.35–1.4 |
+| Section | 30–36px | 1.25–1.3 |
+| Hero | 36–60px | 1.25 |
+
+Display headings use Cormorant Garamond. Everything else uses Source Sans 3.
+
+## Surfaces (dark)
+
+Four levels, separated by lightness and a 1px border. Heavy drop shadows are not used for elevation.
+
+| Level | Token | Hex | Use |
+| --- | --- | --- | --- |
+| 0 | `--ds-surface-0` | `#0c1929` | Page canvas |
+| 1 | `--ds-surface-1` | `#122033` | Header, footer |
+| 2 | `--ds-surface-2` | `#18283d` | Cards, panels |
+| 3 | `--ds-surface-3` | `#1e3148` | Hover / raised |
+| inset | `--ds-surface-input` | `#0e1626` | Form fields |
+
+Panel border: gold at 55% (`rgba(240, 215, 140, 0.55)`), about 4.6:1 on the glass fill.
+
+## Contrast, targets, focus
+
+- Body and muted/placeholder text: **at least 4.5:1**. Muted token `#c5d0e0` is 11.35:1 on surface 0.
+- Input borders and other UI boundaries: **at least 3:1**. `--ds-border-ui` `#6b84a3` is 4.70:1 on the input fill (was `#3a4d68` at 2.10:1).
+- Text on dark glass that used `lake-700` (`#1d4ed8`, 2.80:1) uses `--ds-brand-lake-on-dark` (`#93c5fd`, 10.40:1).
+- Gold labels on dark glass use `--ds-brand-gold-on-dark` (`#f0d78c`).
+- Tap targets: **44×44px** minimum, **48×48px** preferred below 768px.
+- Every interactive element has a visible `:focus-visible` ring: 2px gold (`#d4af37`) with 2px offset.
+- Form fields define hover, focus, disabled, and error (`:user-invalid` / `aria-invalid`) states.
+
+## Brand layer
+
+Keep:
+
+- Navy `#0c1929` / `#152a45` / `#1e3a5f`
+- Lake `#93c5fd` / `#3b82f6` / `#1d4ed8`
+- Gold `#f0d78c` / `#d4af37` / `#c9a227` / `#a8841e`
+- Wordmark, photography, and “Call for price” copy
+
+On another site, replace the `--ds-brand-*` values and fonts. Leave the global spacing, type, surface, contrast, and focus rules unchanged.
+
+## How to apply
+
+1. Import `src/styles/tokens.css` before Tailwind.
+2. Map tokens in `@theme inline`.
+3. Use the ramp and the shared classes `.btn`, `.btn-primary`, `.field`, `.glass-panel`, `.tap-target`.
+4. Do not add a component library for this pass.

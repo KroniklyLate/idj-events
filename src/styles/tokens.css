@@ -1,0 +1,110 @@
+/*
+  I DJ Events design tokens
+  Global layer: 4px base (Fluent 2), 8px rhythm (Atlassian), four dark surfaces.
+  Brand layer: existing navy / lake / gold, Cormorant + Source Sans.
+  Do not introduce a second spacing scale.
+*/
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Global: spacing (4px base) ---- */
+  --ds-space-0: 0;
+  --ds-space-1: 0.25rem; /* 4 */
+  --ds-space-2: 0.5rem; /* 8 */
+  --ds-space-3: 0.75rem; /* 12 */
+  --ds-space-4: 1rem; /* 16 */
+  --ds-space-5: 1.25rem; /* 20 */
+  --ds-space-6: 1.5rem; /* 24 */
+  --ds-space-8: 2rem; /* 32 */
+  --ds-space-10: 2.5rem; /* 40 */
+  --ds-space-12: 3rem; /* 48 */
+  --ds-space-16: 4rem; /* 64 */
+  --ds-space-20: 5rem; /* 80 */
+  --ds-space-24: 6rem; /* 96 */
+
+  /* Tap targets: 44px minimum, 48px preferred on small screens */
+  --ds-tap-min: 2.75rem; /* 44 */
+  --ds-tap-mobile: 3rem; /* 48 */
+
+  /* ---- Global: type (12px floor, 16px body/inputs) ---- */
+  --ds-font-size-xs: 0.75rem; /* 12 — captions, eyebrows, legal */
+  --ds-font-size-sm: 0.875rem; /* 14 — compact UI, nav */
+  --ds-font-size-md: 1rem; /* 16 — body, form labels, inputs */
+  --ds-font-size-lg: 1.125rem; /* 18 */
+  --ds-font-size-xl: 1.25rem; /* 20 */
+  --ds-font-size-2xl: 1.5rem; /* 24 */
+  --ds-font-size-3xl: 1.875rem; /* 30 */
+  --ds-font-size-4xl: 2.25rem; /* 36 */
+  --ds-font-size-5xl: 3rem; /* 48 */
+  --ds-font-size-6xl: 3.75rem; /* 60 */
+
+  --ds-line-height-xs: 1.4;
+  --ds-line-height-sm: 1.45;
+  --ds-line-height-md: 1.5;
+  --ds-line-height-lg: 1.5;
+  --ds-line-height-xl: 1.4;
+  --ds-line-height-2xl: 1.35;
+  --ds-line-height-3xl: 1.3;
+  --ds-line-height-4xl: 1.25;
+  --ds-line-height-tight: 1.25;
+  --ds-line-height-snug: 1.375;
+  --ds-line-height-relaxed: 1.625;
+
+  /* ---- Global: radii ---- */
+  --ds-radius-sm: 0.25rem; /* 4 */
+  --ds-radius-md: 0.5rem; /* 8 */
+  --ds-radius-lg: 0.75rem; /* 12 */
+  --ds-radius-xl: 1rem; /* 16 */
+  --ds-radius-full: 9999px;
+
+  /* ---- Global: four dark surface levels ---- */
+  --ds-surface-0: #0c1929; /* page canvas */
+  --ds-surface-1: #122033; /* chrome: header, footer */
+  --ds-surface-2: #18283d; /* cards, panels */
+  --ds-surface-3: #1e3148; /* raised / hover */
+  --ds-surface-input: #0e1626; /* inset fields */
+
+  --ds-border-subtle: #5a7394; /* 3.64:1 on surface-0 */
+  --ds-border-ui: #6b84a3; /* 4.70:1 on input fill — UI boundaries */
+  --ds-border-strong: #8aa0b8;
+
+  --ds-text-primary: #ffffff;
+  --ds-text-secondary: #e8eef7;
+  --ds-text-muted: #c5d0e0; /* 11.35:1 on surface-0 */
+  --ds-text-on-brand: #0c1929;
+
+  --ds-focus-ring: #d4af37;
+  --ds-focus-ring-width: 2px;
+  --ds-focus-ring-offset: 2px;
+
+  --ds-danger: #fecaca;
+  --ds-danger-surface: #3a1c1c;
+  --ds-danger-border: #f87171;
+
+  --ds-shadow-none: none;
+  --ds-shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  /* ---- Brand layer: keep existing idj.events colors ---- */
+  --ds-brand-navy-800: #1e3a5f;
+  --ds-brand-navy-900: #152a45;
+  --ds-brand-navy-950: #0c1929;
+
+  --ds-brand-lake-300: #93c5fd;
+  --ds-brand-lake-500: #3b82f6;
+  --ds-brand-lake-700: #1d4ed8;
+  --ds-brand-lake-800: #1e40af;
+  /* lake-700 on dark glass is 2.80:1; use lake-300 for text on dark */
+  --ds-brand-lake-on-dark: #93c5fd;
+
+  --ds-brand-gold-300: #f0d78c;
+  --ds-brand-gold-400: #d4af37;
+  --ds-brand-gold-500: #c9a227;
+  --ds-brand-gold-600: #a8841e;
+  --ds-brand-gold-on-dark: #f0d78c;
+
+  --ds-brand-border-gold: rgba(240, 215, 140, 0.55); /* ~4.6:1 on glass */
+
+  --background: var(--ds-surface-0);
+  --foreground: var(--ds-text-primary);
+}

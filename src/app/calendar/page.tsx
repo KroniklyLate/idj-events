@@ -85,7 +85,7 @@ export default async function CalendarPage() {
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           {loadError && events.length === 0 && (
-            <div className="glass-panel mb-6 p-4 text-center text-sm text-slate-700">
+            <div className="glass-panel mb-6 p-4 text-center text-base text-slate-700">
               {loadError}
             </div>
           )}
@@ -98,38 +98,32 @@ export default async function CalendarPage() {
 
           <div className="glass-panel mt-10 grid gap-6 p-6 sm:grid-cols-2 sm:p-8">
             <div>
-              <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
+              <p className="text-xs font-semibold tracking-widest text-gold-on-dark uppercase">
                 Nightlife &amp; karaoke
               </p>
               <h2 className="mt-2 font-display text-2xl font-semibold text-navy-900">
                 Kronikly Late
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              <p className="mt-2 text-base leading-relaxed text-slate-600">
                 Club nights, residencies, and karaoke book on Kronikly Late —
                 same DJ, clear path. Preview the nightlife site, then open booking.
               </p>
-              <Link
-                href="/nightlife"
-                className="mt-4 inline-flex rounded-full bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-800"
-              >
+              <Link href="/nightlife" className="btn btn-navy mt-4">
                 Book nightlife on Kronikly Late
               </Link>
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
+              <p className="text-xs font-semibold tracking-widest text-gold-on-dark uppercase">
                 Book a wedding
               </p>
               <h2 className="mt-2 font-display text-2xl font-semibold text-navy-900">
                 Check a date
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              <p className="mt-2 text-base leading-relaxed text-slate-600">
                 See open nights on the calendar, then share your date and venue
                 on the contact page for a quote.
               </p>
-              <Link
-                href="/contact"
-                className="mt-4 inline-flex rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold text-navy-950 hover:bg-gold-400"
-              >
+              <Link href="/contact" className="btn btn-primary mt-4">
                 Check a wedding date
               </Link>
             </div>

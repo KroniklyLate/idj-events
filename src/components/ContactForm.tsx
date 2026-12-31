@@ -145,6 +145,10 @@ export function ContactForm() {
     label: `${pkg.name} — Call for price`,
   }));
 
+  const labelClass = "mb-2 block text-base font-medium text-navy-900";
+  const fieldClass = "field";
+  const submitting = status === "submitting";
+
   return (
     <div className="glass-panel p-6 sm:p-8">
       {status === "success" ? (
@@ -152,7 +156,7 @@ export function ContactForm() {
           <p className="font-display text-2xl font-semibold text-navy-900">
             Thank you!
           </p>
-          <p className="mt-3 text-slate-600">
+          <p className="mt-3 text-base text-slate-600">
             We received your inquiry and will be in touch shortly.
           </p>
         </div>
@@ -161,7 +165,7 @@ export function ContactForm() {
           <p className="font-display text-2xl font-semibold text-navy-900">
             Almost there!
           </p>
-          <p className="mt-3 text-slate-600">
+          <p className="mt-3 text-base text-slate-600">
             Your email app should open with your details ready to send. If
             nothing opened (common when no default mail app is set), use one of
             the options below.
@@ -171,7 +175,7 @@ export function ContactForm() {
             {mailtoHref && (
               <a
                 href={mailtoHref}
-                className="inline-flex w-full items-center justify-center rounded-full bg-gold-500 px-8 py-3.5 text-sm font-semibold text-navy-950 transition hover:bg-gold-400 sm:w-auto"
+                className="btn btn-primary w-full px-8 sm:w-auto"
               >
                 Open email app
               </a>
@@ -179,24 +183,24 @@ export function ContactForm() {
             <button
               type="button"
               onClick={copyInquiryDetails}
-              className="inline-flex w-full items-center justify-center rounded-full border border-navy-900/20 bg-white px-8 py-3.5 text-sm font-semibold text-navy-900 transition hover:bg-slate-50 sm:w-auto"
+              className="btn btn-ghost w-full px-8 sm:w-auto"
             >
               {copied ? "Copied!" : "Copy inquiry details"}
             </button>
           </div>
 
-          <p className="mt-6 text-sm text-slate-600">
+          <p className="mt-6 text-base text-slate-600">
             Or email{" "}
             <a
               href={siteConfig.emailHref}
-              className="font-semibold text-lake-700 underline"
+              className="inline-flex min-h-11 items-center font-semibold text-lake-on-dark underline"
             >
               {siteConfig.email}
             </a>{" "}
             or call{" "}
             <a
               href={siteConfig.phoneHref}
-              className="font-semibold text-lake-700 underline"
+              className="inline-flex min-h-11 items-center font-semibold text-lake-on-dark underline"
             >
               {siteConfig.phone}
             </a>
@@ -210,19 +214,17 @@ export function ContactForm() {
               setMailtoHref(null);
               setCopied(false);
             }}
-            className="mt-4 text-sm font-medium text-lake-700 underline"
+            className="mt-4 inline-flex min-h-11 items-center text-base font-medium text-lake-on-dark underline"
           >
             Edit and try again
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="relative space-y-5">
-          <div className="grid gap-5 sm:grid-cols-2">
+        <form onSubmit={handleSubmit} className="relative space-y-6">
+          <fieldset disabled={submitting} className="m-0 min-w-0 space-y-6 border-0 p-0">
+          <div className="grid gap-6 sm:grid-cols-2">
             <div>
-              <label
-                htmlFor="name"
-                className="mb-1.5 block text-sm font-medium text-navy-900"
-              >
+              <label htmlFor="name" className={labelClass}>
                 Your Name *
               </label>
               <input
@@ -231,31 +233,25 @@ export function ContactForm() {
                 name="name"
                 type="text"
                 autoComplete="name"
-                className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-navy-900 outline-none transition focus:border-lake-500 focus:ring-2 focus:ring-lake-500/20"
+                className={fieldClass}
               />
             </div>
             <div>
-              <label
-                htmlFor="partner"
-                className="mb-1.5 block text-sm font-medium text-navy-900"
-              >
+              <label htmlFor="partner" className={labelClass}>
                 Partner&apos;s Name
               </label>
               <input
                 id="partner"
                 name="partner"
                 type="text"
-                className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-navy-900 outline-none transition focus:border-lake-500 focus:ring-2 focus:ring-lake-500/20"
+                className={fieldClass}
               />
             </div>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2">
             <div>
-              <label
-                htmlFor="email"
-                className="mb-1.5 block text-sm font-medium text-navy-900"
-              >
+              <label htmlFor="email" className={labelClass}>
                 Email *
               </label>
               <input
@@ -264,14 +260,11 @@ export function ContactForm() {
                 name="email"
                 type="email"
                 autoComplete="email"
-                className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-navy-900 outline-none transition focus:border-lake-500 focus:ring-2 focus:ring-lake-500/20"
+                className={fieldClass}
               />
             </div>
             <div>
-              <label
-                htmlFor="phone"
-                className="mb-1.5 block text-sm font-medium text-navy-900"
-              >
+              <label htmlFor="phone" className={labelClass}>
                 Phone *
               </label>
               <input
@@ -280,31 +273,25 @@ export function ContactForm() {
                 name="phone"
                 type="tel"
                 autoComplete="tel"
-                className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-navy-900 outline-none transition focus:border-lake-500 focus:ring-2 focus:ring-lake-500/20"
+                className={fieldClass}
               />
             </div>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2">
             <div>
-              <label
-                htmlFor="weddingDate"
-                className="mb-1.5 block text-sm font-medium text-navy-900"
-              >
+              <label htmlFor="weddingDate" className={labelClass}>
                 Wedding Date
               </label>
               <input
                 id="weddingDate"
                 name="weddingDate"
                 type="date"
-                className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-navy-900 outline-none transition focus:border-lake-500 focus:ring-2 focus:ring-lake-500/20"
+                className={fieldClass}
               />
             </div>
             <div>
-              <label
-                htmlFor="venue"
-                className="mb-1.5 block text-sm font-medium text-navy-900"
-              >
+              <label htmlFor="venue" className={labelClass}>
                 Venue / Location
               </label>
               <input
@@ -312,23 +299,20 @@ export function ContactForm() {
                 name="venue"
                 type="text"
                 placeholder="e.g. South Lake Tahoe"
-                className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-navy-900 outline-none transition focus:border-lake-500 focus:ring-2 focus:ring-lake-500/20"
+                className={fieldClass}
               />
             </div>
           </div>
 
           <div>
-            <label
-              htmlFor="package"
-              className="mb-1.5 block text-sm font-medium text-navy-900"
-            >
+            <label htmlFor="package" className={labelClass}>
               Package of Interest
             </label>
             <select
               id="package"
               name="package"
               defaultValue={preselectedPackage}
-              className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-navy-900 outline-none transition focus:border-lake-500 focus:ring-2 focus:ring-lake-500/20"
+              className={fieldClass}
             >
               <option value="">Select a package (optional)</option>
               {packageOptions.map((option) => (
@@ -341,10 +325,7 @@ export function ContactForm() {
           </div>
 
           <div>
-            <label
-              htmlFor="message"
-              className="mb-1.5 block text-sm font-medium text-navy-900"
-            >
+            <label htmlFor="message" className={labelClass}>
               Tell us about your wedding *
             </label>
             <textarea
@@ -353,7 +334,7 @@ export function ContactForm() {
               name="message"
               rows={5}
               placeholder="Guest count, vibe, must-play songs, add-ons you're interested in..."
-              className="w-full resize-y rounded-lg border border-slate-300 px-4 py-2.5 text-navy-900 outline-none transition focus:border-lake-500 focus:ring-2 focus:ring-lake-500/20"
+              className={fieldClass}
             />
           </div>
 
@@ -369,7 +350,7 @@ export function ContactForm() {
           </div>
 
           {status === "error" && (
-            <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+            <p className="rounded-lg border border-red-400 bg-red-50 px-4 py-3 text-base text-red-700" role="alert">
               Something went wrong. Please call {siteConfig.phone} or email{" "}
               {siteConfig.email}.
             </p>
@@ -377,11 +358,12 @@ export function ContactForm() {
 
           <button
             type="submit"
-            disabled={status === "submitting"}
-            className="w-full rounded-full bg-gold-500 px-8 py-3.5 text-sm font-semibold text-navy-950 transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+            disabled={submitting}
+            className="btn btn-primary w-full px-8 sm:w-auto"
           >
-            {status === "submitting" ? "Sending..." : "Send Inquiry"}
+            {submitting ? "Sending..." : "Send Inquiry"}
           </button>
+          </fieldset>
         </form>
       )}
     </div>

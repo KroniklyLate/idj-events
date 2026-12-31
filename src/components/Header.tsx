@@ -11,7 +11,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/20 bg-white/10 backdrop-blur-lg">
+    <header className="sticky top-0 z-50 border-b border-white/20 bg-surface-1/90 backdrop-blur-lg">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <BrandLogo
           href="/"
@@ -30,7 +30,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium tracking-wide transition-colors ${
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center px-1 text-sm font-medium tracking-wide transition-colors ${
                   active
                     ? "text-gold-400"
                     : "text-white/80 hover:text-white"
@@ -43,17 +43,17 @@ export function Header() {
           <div className="flex items-center gap-2">
             <Link
               href="/nightlife"
-              className={`rounded-full border px-4 py-2.5 text-sm font-semibold transition ${
+              className={`btn min-h-11 px-4 py-2 text-sm ${
                 pathname === "/nightlife" || pathname.startsWith("/nightlife/")
-                  ? "border-gold-400 bg-gold-500/20 text-gold-300"
-                  : "border-white/40 bg-white/10 text-white hover:bg-white/20"
+                  ? "border border-gold-400 bg-gold-500/20 text-gold-300"
+                  : "btn-secondary px-4"
               }`}
             >
               Book Nightlife
             </Link>
             <Link
               href="/contact"
-              className="rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold text-navy-950 transition hover:bg-gold-400"
+              className="btn btn-primary min-h-11 px-5 py-2 text-sm"
             >
               Book Wedding
             </Link>
@@ -62,7 +62,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-md p-2 text-white md:hidden"
+          className="tap-target inline-flex items-center justify-center rounded-md p-2 text-white md:hidden"
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
@@ -78,7 +78,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav className="border-t border-white/20 bg-white/10 px-4 py-4 backdrop-blur-lg md:hidden">
+        <nav className="border-t border-white/20 bg-surface-1/95 px-4 py-4 backdrop-blur-lg md:hidden">
           <div className="flex flex-col gap-1">
             {navLinks.map((link) => {
               const active =
@@ -89,7 +89,7 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className={`rounded-lg px-3 py-2.5 text-sm font-medium ${
+                  className={`inline-flex min-h-12 items-center rounded-lg px-3 py-3 text-base font-medium ${
                     active
                       ? "bg-white/10 text-gold-400"
                       : "text-white/80 hover:bg-white/5 hover:text-white"
@@ -102,14 +102,14 @@ export function Header() {
             <Link
               href="/nightlife"
               onClick={() => setOpen(false)}
-              className="mt-2 rounded-full border border-white/40 bg-white/10 px-5 py-3 text-center text-sm font-semibold text-white"
+              className="btn btn-secondary mt-2 w-full"
             >
               Book Nightlife
             </Link>
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
-              className="rounded-full bg-gold-500 px-5 py-3 text-center text-sm font-semibold text-navy-950"
+              className="btn btn-primary w-full"
             >
               Book Wedding
             </Link>

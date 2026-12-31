@@ -61,7 +61,7 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${sourceSans.variable} h-full antialiased dark`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col text-base">
         <JsonLd data={getStructuredDataGraph()} />
         <Header />
         <main className="flex-1">{children}</main>

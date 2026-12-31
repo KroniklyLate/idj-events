@@ -45,7 +45,7 @@ export function PublicCalendar({
   const [selected, setSelected] = useState<string | null>(
     initialEvents[0]?.date ?? null,
   );
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(initialEvents.length === 0);
   const [error, setError] = useState<string | null>(null);
   const detailRef = useRef<HTMLDivElement>(null);
 
@@ -76,7 +76,6 @@ export function PublicCalendar({
     if (initialEvents.length > 0) return;
     let cancelled = false;
     const bounds = monthBounds(initialYear, initialMonthIndex0);
-    setLoading(true);
     fetch(`/api/calendar?from=${bounds.from}&to=${bounds.to}&site=${site}`)
       .then((res) => {
         if (!res.ok) throw new Error("Could not load this month");
@@ -132,12 +131,12 @@ export function PublicCalendar({
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-      <div className="glass-panel p-5 sm:p-6">
+      <div className="glass-panel p-3 sm:p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => go(-1)}
-            className="rounded-full border border-gold-400/30 bg-navy-950/70 px-3 py-1.5 text-sm font-semibold text-gold-300 hover:border-gold-400 hover:bg-navy-900"
+            className="btn btn-ghost px-3 text-sm"
             disabled={loading}
           >
             {"\u2190"} Prev
@@ -148,13 +147,13 @@ export function PublicCalendar({
           <button
             type="button"
             onClick={() => go(1)}
-            className="rounded-full border border-gold-400/30 bg-navy-950/70 px-3 py-1.5 text-sm font-semibold text-gold-300 hover:border-gold-400 hover:bg-navy-900"
+            className="btn btn-ghost px-3 text-sm"
             disabled={loading}
           >
             Next {"\u2192"}
           </button>
         </div>
-        {error && <p className="mb-3 text-sm text-red-700">{error}</p>}
+        {error && <p className="mb-3 text-base text-red-700">{error}</p>}
         <div className="grid grid-cols-7 gap-1 text-center text-xs font-semibold tracking-wide text-slate-500 uppercase">
           {WEEKDAYS.map((day) => (
             <div key={day} className="py-2">
@@ -165,7 +164,7 @@ export function PublicCalendar({
         <div className="grid grid-cols-7 gap-1">
           {cells.map((iso, index) => {
             if (!iso) {
-              return <div key={`empty-${index}`} className="min-h-[4.5rem]" />;
+              return <div key={`empty-${index}`} className="min-h-12" />;
             }
             const dayEvents = eventsOnDate(events, iso);
             const isSelected = selected === iso;
@@ -175,19 +174,19 @@ export function PublicCalendar({
                 key={iso}
                 type="button"
                 onClick={() => selectDay(iso)}
-                className={`min-h-[4.5rem] rounded-lg border p-1.5 text-left transition ${
+                className={`min-h-12 rounded-lg border p-1 text-left transition sm:min-h-[4.5rem] sm:p-1.5 ${
                   isSelected
                     ? "border-gold-500 bg-gold-400/20"
                     : dayEvents.length
-                      ? "border-gold-400/35 bg-navy-950 hover:border-gold-400"
-                      : "border-transparent bg-navy-950/45 hover:bg-navy-900/70"
+                      ? "border-gold-400/55 bg-navy-950 hover:border-gold-400"
+                      : "border-border-ui/70 bg-navy-950/45 hover:border-border-ui hover:bg-navy-900/70"
                 }`}
               >
                 <div className="text-sm font-semibold text-navy-900">{dayNum}</div>
                 {dayEvents.slice(0, 2).map((event) => (
                   <div
                     key={event.id}
-                    className={`mt-1 truncate rounded px-1 py-0.5 text-[11px] leading-tight ${
+                    className={`mt-1 truncate rounded px-1 py-0.5 text-xs leading-tight ${
                       isBusyEvent(event)
                         ? "border border-gold-400/40 bg-navy-900 text-gold-300"
                         : "border border-gold-400/25 bg-navy-900/90 text-gold-300"
@@ -197,7 +196,7 @@ export function PublicCalendar({
                   </div>
                 ))}
                 {dayEvents.length > 2 && (
-                  <div className="text-[10px] text-slate-500">
+                  <div className="text-xs text-slate-500">
                     +{dayEvents.length - 2}
                   </div>
                 )}
@@ -216,11 +215,11 @@ export function PublicCalendar({
           id="calendar-day-detail"
           className="glass-panel scroll-mt-28 p-5 sm:p-6"
         >
-          <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
+          <p className="text-xs font-semibold tracking-widest text-gold-on-dark uppercase">
             {selected ? formatLongDate(selected) : "Select a day"}
           </p>
           {selectedEvents.length === 0 ? (
-            <p className="mt-3 text-sm text-slate-600">No events listed this day.</p>
+            <p className="mt-3 text-base text-slate-600">No events listed this day.</p>
           ) : (
             <ul className="mt-4 space-y-4">
               {selectedEvents.map((event) => (
@@ -233,11 +232,11 @@ export function PublicCalendar({
         </div>
 
         <div className="glass-panel p-5 sm:p-6">
-          <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
+          <p className="text-xs font-semibold tracking-widest text-gold-on-dark uppercase">
             Upcoming
           </p>
           {upcoming.length === 0 ? (
-            <p className="mt-3 text-sm text-slate-600">
+            <p className="mt-3 text-base text-slate-600">
               Nothing listed yet this month.
             </p>
           ) : (
@@ -247,9 +246,9 @@ export function PublicCalendar({
                   <button
                     type="button"
                     onClick={() => selectDay(event.date)}
-                    className="w-full text-left"
+                    className="min-h-11 w-full rounded-md px-1 py-2 text-left"
                   >
-                    <p className="text-sm font-semibold text-navy-900">
+                    <p className="text-base font-semibold text-navy-900">
                       {displayEventTitle(event)}
                     </p>
                     <p className="text-xs text-slate-600">
@@ -279,13 +278,13 @@ function EventCard({
   if (isBusyEvent(event)) {
     return (
       <article>
-        <p className="text-xs font-semibold tracking-wide text-gold-700 uppercase">
+        <p className="text-xs font-semibold tracking-wide text-gold-on-dark uppercase">
           Booked
         </p>
         <h3 className="mt-1 scroll-mt-28 font-display text-xl font-semibold text-navy-900">
           Booked
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 text-base leading-relaxed text-slate-600">
           This date is unavailable for new bookings.
         </p>
       </article>
@@ -297,7 +296,7 @@ function EventCard({
 
   return (
     <article>
-      <p className="text-xs font-semibold tracking-wide text-gold-700 uppercase">
+      <p className="text-xs font-semibold tracking-wide text-gold-on-dark uppercase">
         {event.event_type_label}
         {event.recurring ? " Â· weekly" : ""}
       </p>
@@ -305,22 +304,22 @@ function EventCard({
         {event.title}
       </h3>
       {(event.start_time || event.end_time) && (
-        <p className="mt-1 text-sm text-navy-800">
+        <p className="mt-1 text-base text-navy-800">
           {event.start_time || "TBD"}
           {event.end_time ? ` â€“ ${event.end_time}` : ""}
         </p>
       )}
       {event.venue_name && (
-        <p className="mt-1 text-sm text-slate-700">
+        <p className="mt-1 text-base text-slate-700">
           {event.venue_name}
           {event.venue_address ? ` â€” ${event.venue_address}` : ""}
         </p>
       )}
       {event.blurb && (
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">{event.blurb}</p>
+        <p className="mt-2 text-base leading-relaxed text-slate-600">{event.blurb}</p>
       )}
       {showAvailabilityNote && (
-        <p className="mt-3 rounded-lg border border-gold-400/30 bg-navy-950/80 px-3 py-2 text-sm text-gold-300">
+        <p className="mt-3 rounded-lg border border-gold-400/30 bg-navy-950/80 px-3 py-2 text-base text-gold-300">
           I DJ Events is still available for events this night.
         </p>
       )}
