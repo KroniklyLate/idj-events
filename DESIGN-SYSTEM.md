@@ -146,11 +146,13 @@ Season is computed on the client after mount from the visitor’s local date. Co
 
 | Season | Window | Particles (desktop / mobile) | Background |
 | --- | --- | --- | --- |
-| Winter | December 1 until the spring switch | 36 / 18 snow | Cool icy tint |
+| Winter | Black Friday until the spring switch | 36 / 18 snow | Cool icy tint |
 | Spring/Summer | 14 days before Western Easter through August 31 | 16 / 9 petals | Warm golden-hour tint |
-| Fall | September 1 through November 30 | 12 / 7 leaves | Warm amber tint |
+| Fall | September 1 through US Thanksgiving, inclusive | 12 / 7 leaves | Warm amber tint |
 
 - Easter uses the Anonymous Gregorian algorithm. 2027 spring starts March 14 (Easter March 28). 2028 spring starts April 2 (Easter April 16).
+- Thanksgiving is the 4th Thursday of November. Fall includes that day. Winter starts the next day, Black Friday. 2027: Thanksgiving November 25, winter starts November 26. 2028: Thanksgiving November 23, winter starts November 24.
+- Change `springLeadDays`, the August 31 / September 1 bounds, the Thanksgiving month/weekday/nth rule, and `winterStartOffsetDays` in `src/lib/seasons.ts`.
 - `?season=winter|spring|fall` is a visual QA override. Canonical URLs stay unchanged, so the override is not indexed as different content.
 - One canvas overlay, `pointer-events: none`, `aria-hidden`, DPR capped, paused when the tab is hidden. Particles fade in about 1s after the hero entrance.
 - Tints use `--season-tint`, `--season-accent-glow`, and `--season-overlay` on the existing photos. No new photography. Optional `heroImage` per season is currently unset and falls back to the page photo.

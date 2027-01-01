@@ -1,7 +1,7 @@
 /**
  * Seasonal theme calendar for idj.events.
  * Dates are visitor-local and must be resolved on the client after mount.
- * Change the month/day boundaries and Easter lead time here.
+ * Change the month/day boundaries, Easter lead time, and Thanksgiving rule here.
  */
 
 export type SeasonId = "winter" | "spring" | "fall";
@@ -16,8 +16,12 @@ export const seasonConfig = {
   springLeadDays: 14,
   springSummerEnd: { month: 8, day: 31 } satisfies MonthDay,
   fallStart: { month: 9, day: 1 } satisfies MonthDay,
-  fallEnd: { month: 11, day: 30 } satisfies MonthDay,
-  winterStart: { month: 12, day: 1 } satisfies MonthDay,
+  /** US Thanksgiving: nth weekday of this month. 4 = Thursday. */
+  thanksgivingMonth: 11,
+  thanksgivingWeekday: 4,
+  thanksgivingNth: 4,
+  /** Winter starts this many days after Thanksgiving. 1 = Black Friday. */
+  winterStartOffsetDays: 1,
   overrideParam: "season",
   overlayDelayMs: 1800,
   overlayFadeMs: 700,
@@ -80,12 +84,47 @@ export function springStartForYear(year: number): MonthDay & { year: number } {
   return start;
 }
 
+/** nth weekday of a month. Weekday uses Date#getDay(): 0 Sunday … 4 Thursday. */
+export function nthWeekdayOfMonth(
+  year: number,
+  month: number,
+  weekday: number,
+  nth: number,
+): MonthDay & { year: number } {
+  const firstWeekday = new Date(year, month - 1, 1).getDay();
+  const day = 1 + ((weekday - firstWeekday + 7) % 7) + (nth - 1) * 7;
+  return { year, month, day };
+}
+
+export function usThanksgiving(year: number): MonthDay & { year: number } {
+  return nthWeekdayOfMonth(
+    year,
+    seasonConfig.thanksgivingMonth,
+    seasonConfig.thanksgivingWeekday,
+    seasonConfig.thanksgivingNth,
+  );
+}
+
+export function fallEndForYear(year: number): MonthDay & { year: number } {
+  return usThanksgiving(year);
+}
+
+export function winterStartForYear(year: number): MonthDay & { year: number } {
+  const thanksgiving = usThanksgiving(year);
+  return addDays(
+    year,
+    thanksgiving.month,
+    thanksgiving.day,
+    seasonConfig.winterStartOffsetDays,
+  );
+}
+
 export function seasonForDate(date: Date): SeasonId {
   const year = date.getFullYear();
   const month = date.getMonth() + 1;
   const day = date.getDate();
 
-  if (compareMonthDay(month, day, seasonConfig.winterStart) >= 0) {
+  if (compareMonthDay(month, day, winterStartForYear(year)) >= 0) {
     return "winter";
   }
 
@@ -103,7 +142,7 @@ export function seasonForDate(date: Date): SeasonId {
 
   if (
     compareMonthDay(month, day, seasonConfig.fallStart) >= 0 &&
-    compareMonthDay(month, day, seasonConfig.fallEnd) <= 0
+    compareMonthDay(month, day, fallEndForYear(year)) <= 0
   ) {
     return "fall";
   }

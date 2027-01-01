@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  fallEndForYear,
   parseSeasonOverride,
   resolveSeason,
   seasonForDate,
   springStartForYear,
+  usThanksgiving,
   westernEasterSunday,
+  winterStartForYear,
 } from "./seasons.ts";
 
 function localDate(year: number, month: number, day: number) {
@@ -40,12 +43,36 @@ describe("season boundaries", () => {
     assert.equal(seasonForDate(localDate(2029, 3, 18)), "spring");
   });
 
-  it("switches at August 31, September 1, November 30, and December 1", () => {
+  it("switches at August 31 and September 1", () => {
     assert.equal(seasonForDate(localDate(2027, 8, 31)), "spring");
     assert.equal(seasonForDate(localDate(2027, 9, 1)), "fall");
-    assert.equal(seasonForDate(localDate(2027, 11, 30)), "fall");
+    assert.equal(seasonForDate(localDate(2028, 8, 31)), "spring");
+    assert.equal(seasonForDate(localDate(2028, 9, 1)), "fall");
+  });
+});
+
+describe("Thanksgiving and Black Friday", () => {
+  it("ends fall on Thanksgiving 2027 and starts winter on Black Friday", () => {
+    assert.deepEqual(usThanksgiving(2027), { year: 2027, month: 11, day: 25 });
+    assert.deepEqual(fallEndForYear(2027), { year: 2027, month: 11, day: 25 });
+    assert.deepEqual(winterStartForYear(2027), { year: 2027, month: 11, day: 26 });
+    assert.equal(seasonForDate(localDate(2027, 11, 24)), "fall");
+    assert.equal(seasonForDate(localDate(2027, 11, 25)), "fall");
+    assert.equal(seasonForDate(localDate(2027, 11, 26)), "winter");
+    assert.equal(seasonForDate(localDate(2027, 11, 27)), "winter");
     assert.equal(seasonForDate(localDate(2027, 12, 1)), "winter");
-    assert.equal(seasonForDate(localDate(2028, 1, 1)), "winter");
+  });
+
+  it("ends fall on Thanksgiving 2028 and starts winter on Black Friday", () => {
+    assert.deepEqual(usThanksgiving(2028), { year: 2028, month: 11, day: 23 });
+    assert.deepEqual(fallEndForYear(2028), { year: 2028, month: 11, day: 23 });
+    assert.deepEqual(winterStartForYear(2028), { year: 2028, month: 11, day: 24 });
+    assert.equal(seasonForDate(localDate(2028, 11, 22)), "fall");
+    assert.equal(seasonForDate(localDate(2028, 11, 23)), "fall");
+    assert.equal(seasonForDate(localDate(2028, 11, 24)), "winter");
+    assert.equal(seasonForDate(localDate(2028, 11, 25)), "winter");
+    assert.equal(seasonForDate(localDate(2028, 12, 1)), "winter");
+    assert.equal(seasonForDate(localDate(2029, 1, 1)), "winter");
   });
 });
 
