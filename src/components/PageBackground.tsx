@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { SeasonHeroPhoto } from "@/components/SeasonHeroPhoto";
 
 type PageBackgroundProps = {
   image: string;
@@ -20,6 +21,8 @@ export function PageBackground({ image, imageAlt, children }: PageBackgroundProp
           sizes="100vw"
           className="hero-bg-zoom object-cover object-center"
         />
+        <SeasonHeroPhoto alt={imageAlt} />
+        <div className="hero-bg-season absolute inset-0" aria-hidden />
         <div className="absolute inset-0 bg-navy-950/55" aria-hidden />
       </div>
       <div className="relative z-10">{children}</div>

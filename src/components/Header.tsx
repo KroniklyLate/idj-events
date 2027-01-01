@@ -35,7 +35,7 @@ export function Header() {
           className="h-11 w-11 sm:h-12 sm:w-12"
         />
 
-        <nav className="hidden items-center gap-6 lg:gap-8 md:flex">
+        <nav className="hidden items-center gap-6 lg:flex lg:gap-8">
           {navLinks.map((link) => {
             const active =
               pathname === link.href ||
@@ -76,7 +76,7 @@ export function Header() {
 
         <button
           type="button"
-          className="tap-target inline-flex items-center justify-center rounded-md p-2 text-white md:hidden"
+          className="tap-target inline-flex items-center justify-center rounded-md p-2 text-white lg:hidden"
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
@@ -92,7 +92,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav className="border-t border-white/20 bg-surface-1/95 px-4 py-4 backdrop-blur-lg md:hidden">
+        <nav className="border-t border-white/20 bg-surface-1/95 px-4 py-4 backdrop-blur-lg lg:hidden">
           <div className="flex flex-col gap-1">
             {navLinks.map((link) => {
               const active =

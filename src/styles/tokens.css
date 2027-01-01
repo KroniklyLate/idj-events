@@ -113,6 +113,11 @@
   --ds-sparkle-gold: var(--ds-brand-gold-300);
   --ds-sparkle-white: #ffffff;
 
+  /* Seasonal overlays: CSS tints only, existing photos stay in place */
+  --season-tint: transparent;
+  --season-accent-glow: transparent;
+  --season-overlay: transparent;
+
   /* ---- Brand layer: keep existing idj.events colors ---- */
   --ds-brand-navy-800: #1e3a5f;
   --ds-brand-navy-900: #152a45;

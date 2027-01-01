@@ -26,6 +26,11 @@ export function MotionRoot() {
       return;
     }
 
+    if (typeof IntersectionObserver === "undefined") {
+      root.classList.remove("motion-ready");
+      return;
+    }
+
     root.classList.add("motion-ready");
 
     const hero = document.querySelector("[data-hero]");
@@ -58,16 +63,27 @@ export function MotionRoot() {
       });
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("is-revealed");
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.16, rootMargin: "0px 0px -8% 0px" },
-    );
+    let observer: IntersectionObserver;
+    try {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (!observer) return;
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        },
+        { threshold: 0, rootMargin: "64px 0px 18% 0px" },
+      );
+    } catch {
+      root.classList.remove("motion-ready");
+      revealNodes.forEach((el) => {
+        el.removeAttribute("data-reveal");
+        el.classList.remove("is-revealed", "reveal-immediate");
+      });
+      return;
+    }
 
     for (const el of revealNodes) {
       if (alreadyInView(el)) {
@@ -77,17 +93,78 @@ export function MotionRoot() {
       }
     }
 
+    const revealVisible = () => {
+      document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-revealed)").forEach((el) => {
+        if (!alreadyInView(el)) return;
+        el.classList.add("is-revealed");
+        observer.unobserve(el);
+      });
+    };
+
     const fallback = window.setTimeout(() => {
       document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-revealed)").forEach((el) => {
         el.classList.add("is-revealed", "reveal-immediate");
       });
     }, 2500);
 
+    window.addEventListener("scroll", revealVisible, { passive: true });
+    window.visualViewport?.addEventListener("resize", revealVisible);
+    window.addEventListener("resize", revealVisible);
+    window.addEventListener("orientationchange", revealVisible);
+
     return () => {
       observer.disconnect();
       window.clearTimeout(fallback);
+      window.removeEventListener("scroll", revealVisible);
+      window.visualViewport?.removeEventListener("resize", revealVisible);
+      window.removeEventListener("resize", revealVisible);
+      window.removeEventListener("orientationchange", revealVisible);
     };
   }, [pathname]);
+
+  useEffect(() => {
+    const pressSelector = ".btn, .card-interactive, .press-feedback, button, a.btn";
+
+    function pressTarget(target: EventTarget | null) {
+      if (!(target instanceof Element)) return null;
+      const el = target.closest(pressSelector);
+      return el instanceof HTMLElement ? el : null;
+    }
+
+    function clearPressed() {
+      document.querySelectorAll(".is-pressed").forEach((el) => el.classList.remove("is-pressed"));
+    }
+
+    function onPointerDown(event: PointerEvent) {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      const el = pressTarget(event.target);
+      if (!el || el.hasAttribute("disabled")) return;
+      el.classList.add("is-pressed");
+    }
+
+    // Empty touchstart keeps :active/press feedback reliable on iOS Safari.
+    function onTouchStart() {}
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("pointerup", clearPressed);
+    document.addEventListener("pointercancel", clearPressed);
+    document.addEventListener("touchstart", onTouchStart, { passive: true });
+    document.addEventListener("touchend", clearPressed, { passive: true });
+    document.addEventListener("touchcancel", clearPressed, { passive: true });
+    window.addEventListener("blur", clearPressed);
+    window.addEventListener("pointerup", clearPressed);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("pointerup", clearPressed);
+      document.removeEventListener("pointercancel", clearPressed);
+      document.removeEventListener("touchstart", onTouchStart);
+      document.removeEventListener("touchend", clearPressed);
+      document.removeEventListener("touchcancel", clearPressed);
+      window.removeEventListener("blur", clearPressed);
+      window.removeEventListener("pointerup", clearPressed);
+      clearPressed();
+    };
+  }, []);
 
   return null;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { CalendarEvent } from "@/lib/calendar";
 import {
   displayEventTitle,
@@ -45,7 +45,15 @@ export function PublicCalendar({
   const [selected, setSelected] = useState<string | null>(
     initialEvents[0]?.date ?? null,
   );
-  const [loading, setLoading] = useState(initialEvents.length === 0);
+  const [loading, setLoading] = useState(false);
+  const todayIso = useSyncExternalStore(
+    () => () => {},
+    () => {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    },
+    () => null,
+  );
   const [error, setError] = useState<string | null>(null);
   const detailRef = useRef<HTMLDivElement>(null);
 
@@ -169,9 +177,7 @@ export function PublicCalendar({
             const dayEvents = eventsOnDate(events, iso);
             const isSelected = selected === iso;
             const dayNum = Number(iso.slice(-2));
-            const now = new Date();
-            const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-            const isToday = iso === todayIso;
+            const isToday = todayIso === iso;
             return (
               <button
                 key={iso}

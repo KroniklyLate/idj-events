@@ -109,7 +109,8 @@ Rules:
 - `.btn` and `.card-interactive`: press to 0.98, then ease back. Pointer hover (`@media (hover: hover)`) lifts 2px with the lift shadow over 200ms. Existing hover color changes stay.
 - Calendar day cells and Prev/Next use `.press-feedback` / `.btn-press-only`: press only, no lift.
 - Primary gold CTAs (`.btn-primary`) emit 6–10 gold and white sparkles from the press point. Particles use transform and opacity only, `pointer-events: none`, `aria-hidden`, and are removed after the animation. Clicks and `tel:` links are not delayed.
-- `@media (prefers-reduced-motion: reduce)`: no transforms, lift, sparkle, hero entrance, shimmer, zoom, scroll reveal, today pulse, or check draw. Content appears immediately. Focus rings stay visible and unchanged.
+- `@media (prefers-reduced-motion: reduce)`: no transforms, lift, sparkle, hero entrance, shimmer, zoom, scroll reveal, today pulse, check draw, or seasonal particles. Content appears immediately. Focus rings stay visible and unchanged.
+- Touch: `touch-action: manipulation` on buttons and cards. Press scale uses `.is-pressed` from `pointerdown` / `pointerup` because `:active` is unreliable on iOS Safari. Hover lift stays inside `@media (hover: hover)`.
 
 ### Page motion
 
@@ -126,18 +127,35 @@ These effects are layout-level and run site-wide where the element exists. Conte
 | `--ds-duration-reveal` | 560ms | Scroll fade-up |
 | `--ds-reveal-rise` | 20px | Scroll reveal distance |
 | `--ds-reveal-stagger` | 70ms | Card stagger, capped at 420ms |
-| `--ds-duration-header` | 200ms | Header glass/padding |
+| `--ds-duration-header` | 200ms | Header glass |
 | `--ds-duration-check` | 480ms | Success check draw |
 
 - Hero entrance runs once per page load and finishes in under 1s.
 - One shimmer only, on the primary gold hero CTA. It never loops.
 - Hero zoom is clipped inside the fixed background so it cannot create scrollbars.
-- Scroll reveal uses one `MotionRoot` IntersectionObserver. Elements already in view on load appear immediately and do not replay the hero entrance.
-- After about 80px of scroll, the sticky header keeps its reserved height and only inner padding eases down, with a stronger frost and border.
+- Scroll reveal uses one `MotionRoot` IntersectionObserver (`threshold: 0`, `rootMargin: 64px 0px 18% 0px`) plus scroll, resize, orientation, and visualViewport listeners. A 2.5s fallback reveals anything still hidden. If `IntersectionObserver` is missing, content stays visible.
+- After about 80px of scroll, the sticky header keeps a constant outer height. Only background, blur, border, and shadow change. Header glass sets both `backdrop-filter` and `-webkit-backdrop-filter`.
 - Text links get a gold underline that scales in from the left on keyboard focus, and on hover only for pointer devices. Links that already use an underline for meaning keep that underline.
 - The calendar’s current day gets a gold ring and a soft glow that pulses at most twice, then stays static.
 - Contact success keeps the existing thank-you text and adds a drawn check plus the shared sparkle helper.
 - Numeric count-up is skipped: the site has no existing numeric stats such as years in business or events played. Do not invent any.
+
+## Seasonal theme
+
+Season is computed on the client after mount from the visitor’s local date. Config lives in `src/lib/seasons.ts`.
+
+| Season | Window | Particles (desktop / mobile) | Background |
+| --- | --- | --- | --- |
+| Winter | December 1 until the spring switch | 36 / 18 snow | Cool icy tint |
+| Spring/Summer | 14 days before Western Easter through August 31 | 16 / 9 petals | Warm golden-hour tint |
+| Fall | September 1 through November 30 | 12 / 7 leaves | Warm amber tint |
+
+- Easter uses the Anonymous Gregorian algorithm. 2027 spring starts March 14 (Easter March 28). 2028 spring starts April 2 (Easter April 16).
+- `?season=winter|spring|fall` is a visual QA override. Canonical URLs stay unchanged, so the override is not indexed as different content.
+- One canvas overlay, `pointer-events: none`, `aria-hidden`, DPR capped, paused when the tab is hidden. Particles fade in about 1s after the hero entrance.
+- Tints use `--season-tint`, `--season-accent-glow`, and `--season-overlay` on the existing photos. No new photography. Optional `heroImage` per season is currently unset and falls back to the page photo.
+- Brand colors, copy, prices, links, gold CTAs, and sparkle stay the same in every season.
+- Reduced motion turns the particles off. Static tints may remain.
 
 ## Brand layer
 
@@ -154,5 +172,5 @@ On another site, replace the `--ds-brand-*` values and fonts. Leave the global s
 
 1. Import `src/styles/tokens.css` before Tailwind.
 2. Map tokens in `@theme inline`.
-3. Use the ramp and the shared classes `.btn`, `.btn-primary`, `.field`, `.glass-panel`, `.card-interactive`, `.press-feedback`, `.tap-target`. Mount `MotionRoot` and `SparkleLayer` once in the root layout.
+3. Use the ramp and the shared classes `.btn`, `.btn-primary`, `.field`, `.glass-panel`, `.card-interactive`, `.press-feedback`, `.tap-target`. Mount `MotionRoot`, `SparkleLayer`, and `SeasonTheme` once in the root layout.
 4. Do not add a component library for this pass.

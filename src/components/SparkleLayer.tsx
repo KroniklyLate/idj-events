@@ -58,10 +58,25 @@ export function SparkleLayer() {
     const layer = layerRef.current;
     if (!layer) return;
 
+    let lastSparkle = 0;
+
+    function sparkleFrom(target: EventTarget | null, x: number, y: number) {
+      if (prefersReducedMotion() || !primaryTarget(target) || !layerRef.current) return;
+      const now = Date.now();
+      if (now - lastSparkle < 80) return;
+      lastSparkle = now;
+      burst(layerRef.current, x, y);
+    }
+
     function onPointerDown(event: PointerEvent) {
-      if (prefersReducedMotion() || event.button !== 0) return;
-      if (!primaryTarget(event.target) || !layerRef.current) return;
-      burst(layerRef.current, event.clientX, event.clientY);
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      sparkleFrom(event.target, event.clientX, event.clientY);
+    }
+
+    function onTouchStart(event: TouchEvent) {
+      const touch = event.touches[0];
+      if (!touch) return;
+      sparkleFrom(event.target, touch.clientX, touch.clientY);
     }
 
     function onClick(event: MouseEvent) {
@@ -74,9 +89,11 @@ export function SparkleLayer() {
     }
 
     document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("touchstart", onTouchStart, { passive: true });
     document.addEventListener("click", onClick);
     return () => {
       document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("touchstart", onTouchStart);
       document.removeEventListener("click", onClick);
     };
   }, []);
