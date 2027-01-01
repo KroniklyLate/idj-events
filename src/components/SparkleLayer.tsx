@@ -21,7 +21,7 @@ function burst(layer: HTMLElement, x: number, y: number) {
   for (let i = 0; i < count; i += 1) {
     const particle = document.createElement("span");
     const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-    const distance = 28 + Math.random() * 20;
+    const distance = 36 + Math.random() * 22;
     particle.className = i % 2 === 0 ? "sparkle-particle" : "sparkle-particle is-white";
     particle.setAttribute("aria-hidden", "true");
     particle.style.left = `${x}px`;
