@@ -2,7 +2,8 @@
 
 import { packages, siteConfig } from "@/lib/site-data";
 import { useSearchParams } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import { sparkleAt } from "@/components/SparkleLayer";
 
 // Prefer same-origin /api/leads (rewritten to Ops). Optional absolute override only.
 const leadEndpoint =
@@ -148,11 +149,24 @@ export function ContactForm() {
   const labelClass = "mb-2 block text-base font-medium text-navy-900";
   const fieldClass = "field";
   const submitting = status === "submitting";
+  const successRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (status !== "success" || !successRef.current) return;
+    const rect = successRef.current.getBoundingClientRect();
+    sparkleAt(rect.left + rect.width / 2, rect.top + 28);
+  }, [status]);
 
   return (
     <div className="glass-panel p-6 sm:p-8">
       {status === "success" ? (
         <div className="py-8 text-center">
+          <div ref={successRef} className="success-check mx-auto mb-4" aria-hidden="true">
+            <svg viewBox="0 0 52 52" className="h-14 w-14">
+              <circle className="success-check-circle" cx="26" cy="26" r="24" fill="none" />
+              <path className="success-check-mark" fill="none" d="M14 27.5 22 35.5 38 18" />
+            </svg>
+          </div>
           <p className="font-display text-2xl font-semibold text-navy-900">
             Thank you!
           </p>

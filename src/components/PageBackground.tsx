@@ -11,14 +11,14 @@ export function PageBackground({ image, imageAlt, children }: PageBackgroundProp
   return (
     <div className="relative min-h-screen">
       {/* z-0 (not negative): solid body/html navy used to cover -z backgrounds */}
-      <div className="pointer-events-none fixed inset-0 z-0">
+      <div className="hero-bg pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <Image
           src={image}
           alt={imageAlt}
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="hero-bg-zoom object-cover object-center"
         />
         <div className="absolute inset-0 bg-navy-950/55" aria-hidden />
       </div>

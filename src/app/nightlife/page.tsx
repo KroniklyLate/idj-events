@@ -12,15 +12,15 @@ export default function NightlifePage() {
       image={heroImages.calendar.src}
       imageAlt={heroImages.calendar.alt}
     >
-      <section className="mx-auto max-w-4xl px-4 pt-16 pb-24 sm:px-6 lg:px-8">
+      <section data-hero="" className="mx-auto max-w-4xl px-4 pt-16 pb-24 sm:px-6 lg:px-8">
         <div className="mb-10 text-center">
-          <p className="text-on-image text-xs font-semibold tracking-[0.2em] text-gold-300 uppercase sm:text-sm">
+          <p className="hero-enter-title text-on-image text-xs font-semibold tracking-[0.2em] text-gold-300 uppercase sm:text-sm">
             Nightlife &amp; Karaoke
           </p>
-          <h1 className="text-on-image mt-4 font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+          <h1 className="hero-enter-title text-on-image mt-4 font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
             Nightlife bookings live on Kronikly Late.
           </h1>
-          <p className="text-on-image mx-auto mt-4 max-w-xl text-base leading-relaxed text-white sm:text-lg">
+          <p className="hero-enter-sub text-on-image mx-auto mt-4 max-w-xl text-base leading-relaxed text-white sm:text-lg">
             I DJ Events is the wedding side of the brand — ceremonies, receptions,
             and formal packages. For clubs, karaoke, residencies, and late-night
             sets, book through{" "}
@@ -36,7 +36,7 @@ export default function NightlifePage() {
           <KroniklyLateSitePreview />
         </div>
 
-        <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <div className="hero-enter-cta flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a
             href={siteConfig.nightlifeUrl}
             target="_blank"

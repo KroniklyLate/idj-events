@@ -169,12 +169,18 @@ export function PublicCalendar({
             const dayEvents = eventsOnDate(events, iso);
             const isSelected = selected === iso;
             const dayNum = Number(iso.slice(-2));
+            const now = new Date();
+            const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+            const isToday = iso === todayIso;
             return (
               <button
                 key={iso}
                 type="button"
                 onClick={() => selectDay(iso)}
+                aria-current={isToday ? "date" : undefined}
                 className={`press-feedback min-h-12 rounded-lg border p-1 text-left sm:min-h-[4.5rem] sm:p-1.5 ${
+                  isToday ? "calendar-today" : ""
+                } ${
                   isSelected
                     ? "border-gold-500 bg-gold-400/20"
                     : dayEvents.length

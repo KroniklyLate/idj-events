@@ -45,6 +45,12 @@ function primaryTarget(eventTarget: EventTarget | null) {
   return button;
 }
 
+export function sparkleAt(x: number, y: number) {
+  if (typeof document === "undefined" || prefersReducedMotion()) return;
+  const layer = document.querySelector(".sparkle-layer");
+  if (layer instanceof HTMLElement) burst(layer, x, y);
+}
+
 export function SparkleLayer() {
   const layerRef = useRef<HTMLDivElement>(null);
 

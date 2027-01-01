@@ -109,7 +109,35 @@ Rules:
 - `.btn` and `.card-interactive`: press to 0.98, then ease back. Pointer hover (`@media (hover: hover)`) lifts 2px with the lift shadow over 200ms. Existing hover color changes stay.
 - Calendar day cells and Prev/Next use `.press-feedback` / `.btn-press-only`: press only, no lift.
 - Primary gold CTAs (`.btn-primary`) emit 6–10 gold and white sparkles from the press point. Particles use transform and opacity only, `pointer-events: none`, `aria-hidden`, and are removed after the animation. Clicks and `tel:` links are not delayed.
-- `@media (prefers-reduced-motion: reduce)`: no transforms, lift, or sparkle. Color changes are instant. Focus rings stay visible and unchanged.
+- `@media (prefers-reduced-motion: reduce)`: no transforms, lift, sparkle, hero entrance, shimmer, zoom, scroll reveal, today pulse, or check draw. Content appears immediately. Focus rings stay visible and unchanged.
+
+### Page motion
+
+These effects are layout-level and run site-wide where the element exists. Content stays visible if JavaScript fails: hidden/entrance states apply only after `html.motion-ready` is set. Nothing delays clicks or navigation.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--ds-duration-hero` | 520ms | Hero fade/slide |
+| `--ds-hero-stagger` | 100ms | Headline, then subtext, then CTAs |
+| `--ds-hero-rise` | 16px | Hero entrance distance |
+| `--ds-duration-shimmer` | 700ms | One gold CTA light sweep |
+| `--ds-shimmer-delay` | 800ms | Delay after the CTA appears |
+| `--ds-duration-zoom` | 10s | Hero image 1.0 → 1.05, once |
+| `--ds-duration-reveal` | 560ms | Scroll fade-up |
+| `--ds-reveal-rise` | 20px | Scroll reveal distance |
+| `--ds-reveal-stagger` | 70ms | Card stagger, capped at 420ms |
+| `--ds-duration-header` | 200ms | Header glass/padding |
+| `--ds-duration-check` | 480ms | Success check draw |
+
+- Hero entrance runs once per page load and finishes in under 1s.
+- One shimmer only, on the primary gold hero CTA. It never loops.
+- Hero zoom is clipped inside the fixed background so it cannot create scrollbars.
+- Scroll reveal uses one `MotionRoot` IntersectionObserver. Elements already in view on load appear immediately and do not replay the hero entrance.
+- After about 80px of scroll, the sticky header keeps its reserved height and only inner padding eases down, with a stronger frost and border.
+- Text links get a gold underline that scales in from the left on keyboard focus, and on hover only for pointer devices. Links that already use an underline for meaning keep that underline.
+- The calendar’s current day gets a gold ring and a soft glow that pulses at most twice, then stays static.
+- Contact success keeps the existing thank-you text and adds a drawn check plus the shared sparkle helper.
+- Numeric count-up is skipped: the site has no existing numeric stats such as years in business or events played. Do not invent any.
 
 ## Brand layer
 
@@ -126,5 +154,5 @@ On another site, replace the `--ds-brand-*` values and fonts. Leave the global s
 
 1. Import `src/styles/tokens.css` before Tailwind.
 2. Map tokens in `@theme inline`.
-3. Use the ramp and the shared classes `.btn`, `.btn-primary`, `.field`, `.glass-panel`, `.card-interactive`, `.press-feedback`, `.tap-target`.
+3. Use the ramp and the shared classes `.btn`, `.btn-primary`, `.field`, `.glass-panel`, `.card-interactive`, `.press-feedback`, `.tap-target`. Mount `MotionRoot` and `SparkleLayer` once in the root layout.
 4. Do not add a component library for this pass.

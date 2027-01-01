@@ -4,6 +4,7 @@ import { Cormorant_Garamond, Source_Sans_3 } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { MotionRoot } from "@/components/MotionRoot";
 import { SparkleLayer } from "@/components/SparkleLayer";
 import { getStructuredDataGraph } from "@/lib/structured-data";
 import { brandAssets, ogImageMeta, seo, siteConfig } from "@/lib/site-data";
@@ -64,6 +65,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col text-base">
         <JsonLd data={getStructuredDataGraph()} />
+        <MotionRoot />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
