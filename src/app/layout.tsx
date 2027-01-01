@@ -4,6 +4,7 @@ import { Cormorant_Garamond, Source_Sans_3 } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { SparkleLayer } from "@/components/SparkleLayer";
 import { getStructuredDataGraph } from "@/lib/structured-data";
 import { brandAssets, ogImageMeta, seo, siteConfig } from "@/lib/site-data";
 import "./globals.css";
@@ -66,6 +67,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <SparkleLayer />
         <Analytics />
       </body>
     </html>

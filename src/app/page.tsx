@@ -88,7 +88,7 @@ export default function HomePage() {
             {services.map((service) => (
               <article
                 key={service.title}
-                className="glass-panel w-full p-6 transition hover:-translate-y-0.5 sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)]"
+                className="glass-panel card-interactive w-full p-6 sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)]"
               >
                 <span className="text-3xl" aria-hidden="true">
                   {service.icon}
@@ -192,7 +192,7 @@ export default function HomePage() {
             {commitmentPoints.map((item) => (
               <article
                 key={item.title}
-                className="glass-panel flex w-full flex-col p-6 sm:w-[calc(50%-0.75rem)] sm:p-8 md:w-[calc((100%-3rem)/3)]"
+                className="glass-panel card-interactive flex w-full flex-col p-6 sm:w-[calc(50%-0.75rem)] sm:p-8 md:w-[calc((100%-3rem)/3)]"
               >
                 <h3 className="font-display text-xl font-semibold text-navy-900">
                   {item.title}

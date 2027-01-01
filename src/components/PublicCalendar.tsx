@@ -136,7 +136,7 @@ export function PublicCalendar({
           <button
             type="button"
             onClick={() => go(-1)}
-            className="btn btn-ghost px-3 text-sm"
+            className="btn btn-ghost btn-press-only px-3 text-sm"
             disabled={loading}
           >
             {"\u2190"} Prev
@@ -147,7 +147,7 @@ export function PublicCalendar({
           <button
             type="button"
             onClick={() => go(1)}
-            className="btn btn-ghost px-3 text-sm"
+            className="btn btn-ghost btn-press-only px-3 text-sm"
             disabled={loading}
           >
             Next {"\u2192"}
@@ -174,7 +174,7 @@ export function PublicCalendar({
                 key={iso}
                 type="button"
                 onClick={() => selectDay(iso)}
-                className={`min-h-12 rounded-lg border p-1 text-left transition sm:min-h-[4.5rem] sm:p-1.5 ${
+                className={`press-feedback min-h-12 rounded-lg border p-1 text-left sm:min-h-[4.5rem] sm:p-1.5 ${
                   isSelected
                     ? "border-gold-500 bg-gold-400/20"
                     : dayEvents.length

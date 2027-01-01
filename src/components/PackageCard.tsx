@@ -10,7 +10,7 @@ type PackageCardProps = {
 export function PackageCard({ pkg, compact = false }: PackageCardProps) {
   return (
     <article
-      className={`glass-panel relative flex h-full flex-col transition hover:-translate-y-1 ${
+      className={`glass-panel card-interactive relative flex h-full flex-col ${
         compact ? "p-6" : "p-6 sm:p-8"
       } ${
         pkg.highlight ? "ring-2 ring-gold-400/60" : ""

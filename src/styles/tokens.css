@@ -84,6 +84,21 @@
 
   --ds-shadow-none: none;
   --ds-shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.04);
+  --ds-shadow-lift: 0 8px 20px rgba(0, 0, 0, 0.28);
+
+  /* ---- Global: motion ---- */
+  --ds-duration-press: 120ms;
+  --ds-duration-fast: 150ms;
+  --ds-duration-base: 200ms;
+  --ds-duration-sparkle: 600ms;
+  --ds-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ds-ease-standard: ease-out;
+  --ds-ease-sparkle: ease-out;
+  --ds-press-scale: 0.98;
+  --ds-lift-y: -2px;
+  --ds-sparkle-count: 8;
+  --ds-sparkle-gold: var(--ds-brand-gold-300);
+  --ds-sparkle-white: #ffffff;
 
   /* ---- Brand layer: keep existing idj.events colors ---- */
   --ds-brand-navy-800: #1e3a5f;

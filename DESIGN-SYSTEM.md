@@ -85,6 +85,32 @@ Panel border: gold at 55% (`rgba(240, 215, 140, 0.55)`), about 4.6:1 on the glas
 - Every interactive element has a visible `:focus-visible` ring: 2px gold (`#d4af37`) with 2px offset.
 - Form fields define hover, focus, disabled, and error (`:user-invalid` / `aria-invalid`) states.
 
+## Motion
+
+Motion tokens live in the global layer and are applied through shared classes, not per-element one-offs.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--ds-duration-press` | 120ms | Press scale |
+| `--ds-duration-fast` | 150ms | Quick UI feedback |
+| `--ds-duration-base` | 200ms | Hover lift, color |
+| `--ds-duration-sparkle` | 600ms | Primary CTA sparkle fade |
+| `--ds-ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Transform / shadow |
+| `--ds-ease-standard` | `ease-out` | Color |
+| `--ds-ease-sparkle` | `ease-out` | Sparkle drift and fade |
+| `--ds-press-scale` | 0.98 | `:active` press |
+| `--ds-lift-y` | -2px | Pointer hover lift |
+| `--ds-sparkle-count` | 8 | Particles per primary press |
+| `--ds-shadow-lift` | `0 8px 20px rgba(0,0,0,0.28)` | Hover elevation |
+
+Rules:
+
+- Animate only `transform`, `opacity`, `box-shadow`, and `color`. Never layout properties.
+- `.btn` and `.card-interactive`: press to 0.98, then ease back. Pointer hover (`@media (hover: hover)`) lifts 2px with the lift shadow over 200ms. Existing hover color changes stay.
+- Calendar day cells and Prev/Next use `.press-feedback` / `.btn-press-only`: press only, no lift.
+- Primary gold CTAs (`.btn-primary`) emit 6–10 gold and white sparkles from the press point. Particles use transform and opacity only, `pointer-events: none`, `aria-hidden`, and are removed after the animation. Clicks and `tel:` links are not delayed.
+- `@media (prefers-reduced-motion: reduce)`: no transforms, lift, or sparkle. Color changes are instant. Focus rings stay visible and unchanged.
+
 ## Brand layer
 
 Keep:
@@ -100,5 +126,5 @@ On another site, replace the `--ds-brand-*` values and fonts. Leave the global s
 
 1. Import `src/styles/tokens.css` before Tailwind.
 2. Map tokens in `@theme inline`.
-3. Use the ramp and the shared classes `.btn`, `.btn-primary`, `.field`, `.glass-panel`, `.tap-target`.
+3. Use the ramp and the shared classes `.btn`, `.btn-primary`, `.field`, `.glass-panel`, `.card-interactive`, `.press-feedback`, `.tap-target`.
 4. Do not add a component library for this pass.
