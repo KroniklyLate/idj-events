@@ -76,7 +76,7 @@ export default async function CalendarPage() {
       />
 
       <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-0 min-[360px]:px-4 sm:px-6 lg:px-8">
           {loadError && events.length === 0 && (
             <div className="glass-panel mb-6 p-4 text-center text-base text-slate-700">
               {loadError}

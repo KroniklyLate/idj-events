@@ -96,15 +96,22 @@
     if (path !== "/") {
       var first = path.slice(1).split("/")[0];
       if (first === "events") page = "calendar";
+      else if (first === "photo-credits") page = "about";
       else if (PAGES[first]) page = first;
     }
     document.documentElement.setAttribute("data-hero-page", page);
 
+    var isMobile = window.innerWidth <= 768;
     var link = document.createElement("link");
     link.rel = "preload";
     link.as = "image";
-    link.href = "/images/seasons/" + season + "/" + page + ".webp";
-    link.type = "image/webp";
+    link.href =
+      "/images/seasons/" +
+      season +
+      "/" +
+      page +
+      (isMobile ? "-mobile.avif" : ".avif");
+    link.type = "image/avif";
     document.head.appendChild(link);
   } catch {
     /* Season boot is decorative. Fail silently. */

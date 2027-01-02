@@ -50,7 +50,7 @@ Licenses: Pexels License unless noted. CC0 is used only where marked.
 | Home | Hongzheng Tian | Pexels License | South Lake Tahoe | https://www.pexels.com/photo/mountains-near-body-of-water-10197404/ |
 | Packages | PxHere contributor | CC0 | Lake Tahoe, tagged by the source | https://pxhere.com/en/photo/1034486 |
 | Services | Deise Elen | Pexels License | Lake Tahoe | https://www.pexels.com/photo/scenic-view-of-lake-tahoe-s-clear-waters-and-forest-35012075/ |
-| About | Jeff Wiles | Pexels License | Sand Harbor, Lake Tahoe | https://www.pexels.com/photo/scenic-lake-tahoe-shoreline-in-autumn-38363783/ |
+| About | PxHere contributor | CC0 | Emerald Bay, Lake Tahoe | https://pxhere.com/en/photo/1088247 |
 | Contact | Line Knipst | Pexels License | Lake Tahoe | https://www.pexels.com/photo/emerald-water-of-lake-tahoe-19399298/ |
 | Calendar | Line Knipst | Pexels License | South Lake Tahoe | https://www.pexels.com/photo/coniferous-forest-growing-by-lake-18833024/ |
 | Nightlife | Ruvim | Pexels License | South Lake Tahoe | https://www.pexels.com/photo/autumn-trees-in-the-forest-14344637/ |

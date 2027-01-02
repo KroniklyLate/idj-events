@@ -297,11 +297,11 @@ export const seasonPhotos: Record<SeasonId, Record<SeasonPage, SeasonPhoto>> = {
     about: photo(
       "fall",
       "about",
-      "October Sand Harbor shoreline and clear Lake Tahoe water",
-      "Jeff Wiles",
-      "Pexels License",
-      "https://www.pexels.com/photo/scenic-lake-tahoe-shoreline-in-autumn-38363783/",
-      "Sand Harbor, Lake Tahoe",
+      "Emerald Bay and Lake Tahoe twilight with autumn trees and calm water",
+      "PxHere contributor",
+      "CC0",
+      "https://pxhere.com/en/photo/1088247",
+      "Emerald Bay, Lake Tahoe",
     ),
     contact: photo(
       "fall",
@@ -355,5 +355,6 @@ export function seasonPageFromPath(pathname: string): SeasonPage {
   if (clean === "/") return "home";
   const first = clean.slice(1).split("/")[0];
   if (first === "events") return "calendar";
+  if (first === "photo-credits") return "about";
   return isSeasonPage(first) ? first : "home";
 }

@@ -157,7 +157,7 @@ Season is computed on the client from the visitor’s local date. Config lives i
 - Change `springLeadDays`, `springEnd`, `summerStart`, `summerEnd`, `fallStart`, the Thanksgiving month/weekday/nth rule, and `winterStartOffsetDays` in `src/lib/seasons.ts`.
 - `?season=winter|spring|summer|fall` is a visual QA override. Canonical URLs stay unchanged, so the override is not indexed as different content.
 - One canvas overlay, `pointer-events: none`, `aria-hidden`, DPR capped, paused when the tab is hidden. Particles fade in about 1s after the hero entrance. If `prefers-reduced-motion` switches to reduce, the loop stops and the canvas is cleared.
-- Each page loads one Lake Tahoe photo for the active season only. Credits live in the footer, `/photo-credits`, and `PHOTO-CREDITS.md`.
+- Each page loads one Lake Tahoe photo for the active season only. Heroes serve AVIF through `image-set()` with a WebP fallback, and viewports at 768px or narrower use the `-mobile` variants. Credits live in the footer, `/photo-credits`, and `PHOTO-CREDITS.md`. `/photo-credits` uses the About photo.
 - Brand colors, copy, prices, links, gold CTAs, and sparkle stay the same in every season.
 - Reduced motion turns the particles off. Static tints may remain.
 

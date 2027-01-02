@@ -172,7 +172,7 @@ export function PublicCalendar({
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-      <div className="glass-panel px-0.5 py-3 sm:p-6">
+      <div className="glass-panel calendar-panel px-0 py-3 min-[360px]:px-0.5 sm:p-6">
         <div className="mb-4 flex items-center justify-between gap-3 px-2 sm:px-0">
           <button
             type="button"
@@ -205,7 +205,7 @@ export function PublicCalendar({
         <div className="grid grid-cols-7 gap-0.5 sm:gap-1">
           {cells.map((iso, index) => {
             if (!iso) {
-              return <div key={`empty-${index}`} className="min-h-12" />;
+              return <div key={`empty-${index}`} className="min-h-[44px] sm:min-h-[4.5rem]" />;
             }
             const dayEvents = eventsOnDate(events, iso);
             const isSelected = selected === iso;
@@ -217,7 +217,7 @@ export function PublicCalendar({
                 type="button"
                 onClick={() => selectDay(iso)}
                 aria-current={isToday ? "date" : undefined}
-                className={`press-feedback min-h-12 rounded-lg border p-1 text-left sm:min-h-[4.5rem] sm:p-1.5 ${
+                className={`press-feedback min-h-[44px] rounded-lg border p-1 text-left sm:min-h-[4.5rem] sm:p-1.5 ${
                   isToday ? "calendar-today" : ""
                 } ${
                   isSelected
