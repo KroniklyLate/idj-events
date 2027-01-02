@@ -297,7 +297,7 @@ export const seasonPhotos: Record<SeasonId, Record<SeasonPage, SeasonPhoto>> = {
     about: photo(
       "fall",
       "about",
-      "Emerald Bay and Lake Tahoe twilight with autumn trees and calm water",
+      "Emerald Bay and Fannette Island at twilight, framed by evergreen trees and calm Lake Tahoe water",
       "PxHere contributor",
       "CC0",
       "https://pxhere.com/en/photo/1088247",
