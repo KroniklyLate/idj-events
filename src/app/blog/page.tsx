@@ -5,7 +5,7 @@ import { PageBackground } from "@/components/PageBackground";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getPublishedBlogPosts } from "@/lib/blog-posts";
-import { createPageMetadata, heroImages } from "@/lib/site-data";
+import { createPageMetadata } from "@/lib/site-data";
 
 export const metadata: Metadata = createPageMetadata("blog");
 
@@ -13,10 +13,7 @@ export default function BlogPage() {
   const posts = getPublishedBlogPosts();
 
   return (
-    <PageBackground
-      image={heroImages.blog.src}
-      imageAlt={heroImages.blog.alt}
-    >
+    <PageBackground page="blog">
       <PageHero
         eyebrow="Lake Tahoe Wedding Insights"
         title="The I DJ Events Blog"

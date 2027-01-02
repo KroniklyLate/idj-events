@@ -9,7 +9,6 @@ import {
   createPageMetadata,
   entertainmentAddOns,
   featuredVenues,
-  heroImages,
   processSteps,
   services,
   trustSignals,
@@ -21,10 +20,7 @@ export const metadata: Metadata = createPageMetadata("services");
 
 export default function ServicesPage() {
   return (
-    <PageBackground
-      image={heroImages.services.src}
-      imageAlt={heroImages.services.alt}
-    >
+    <PageBackground page="services">
       <PageHero
         eyebrow="Our Services"
         title="More than music"

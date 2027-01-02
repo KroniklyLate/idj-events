@@ -43,10 +43,17 @@ describe("season boundaries", () => {
     assert.equal(seasonForDate(localDate(2029, 3, 18)), "spring");
   });
 
+  it("keeps May 31 in spring and June 1 in summer for 2027, 2028, and 2029", () => {
+    for (const year of [2027, 2028, 2029]) {
+      assert.equal(seasonForDate(localDate(year, 5, 31)), "spring");
+      assert.equal(seasonForDate(localDate(year, 6, 1)), "summer");
+    }
+  });
+
   it("switches at August 31 and September 1", () => {
-    assert.equal(seasonForDate(localDate(2027, 8, 31)), "spring");
+    assert.equal(seasonForDate(localDate(2027, 8, 31)), "summer");
     assert.equal(seasonForDate(localDate(2027, 9, 1)), "fall");
-    assert.equal(seasonForDate(localDate(2028, 8, 31)), "spring");
+    assert.equal(seasonForDate(localDate(2028, 8, 31)), "summer");
     assert.equal(seasonForDate(localDate(2028, 9, 1)), "fall");
   });
 });
@@ -77,12 +84,15 @@ describe("Thanksgiving and Black Friday", () => {
 });
 
 describe("season override", () => {
-  it("accepts winter, spring, and fall query values", () => {
+  it("accepts winter, spring, summer, and fall query values", () => {
     assert.equal(parseSeasonOverride("?season=fall"), "fall");
     assert.equal(parseSeasonOverride("season=SPRING"), "spring");
     assert.equal(parseSeasonOverride("?season=winter"), "winter");
-    assert.equal(parseSeasonOverride("?season=summer"), null);
+    assert.equal(parseSeasonOverride("?season=summer"), "summer");
+    assert.equal(parseSeasonOverride("?season=autumn"), null);
     assert.equal(resolveSeason(localDate(2027, 1, 1), "?season=fall"), "fall");
+    assert.equal(resolveSeason(localDate(2027, 1, 1), "?season=summer"), "summer");
     assert.equal(resolveSeason(localDate(2027, 1, 1), ""), "winter");
+    assert.equal(resolveSeason(localDate(2027, 6, 1), ""), "summer");
   });
 });

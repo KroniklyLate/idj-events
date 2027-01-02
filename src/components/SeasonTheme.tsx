@@ -65,6 +65,21 @@ function makeParticle(season: SeasonId, width: number, height: number): Particle
     };
   }
 
+  if (season === "summer") {
+    return {
+      x: Math.random() * width,
+      y: Math.random() * height,
+      size: 4 + Math.random() * 5,
+      opacity: 0.35 + Math.random() * 0.3,
+      speed: 0.12 + Math.random() * 0.16,
+      drift: 0.18 + Math.random() * 0.22,
+      phase: Math.random() * Math.PI * 2,
+      rotation: 0,
+      spin: 0,
+      color: Math.random() > 0.5 ? "#f0d78c" : "#e8b86d",
+    };
+  }
+
   const rust = Math.random() > 0.5;
   return {
     x: Math.random() * width,
@@ -99,6 +114,14 @@ function drawParticle(
     ctx.beginPath();
     ctx.ellipse(0, 0, particle.size * 0.55, particle.size * 0.32, 0, 0, Math.PI * 2);
     ctx.fill();
+  } else if (season === "summer") {
+    const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, particle.size);
+    glow.addColorStop(0, particle.color);
+    glow.addColorStop(1, "rgba(240, 215, 140, 0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(0, 0, particle.size, 0, Math.PI * 2);
+    ctx.fill();
   } else {
     ctx.beginPath();
     ctx.moveTo(0, -particle.size * 0.55);
@@ -119,16 +142,27 @@ export function SeasonTheme() {
     const season = resolveSeason(new Date(), window.location.search);
     root.setAttribute("data-season", season);
 
-    if (!canvas || prefersReducedMotion()) {
-      canvas?.classList.remove("is-ready");
+    if (!canvas) {
       return () => {
         root.removeAttribute("data-season");
       };
     }
 
-    const context = canvas.getContext("2d", { alpha: true });
-    if (!context) return;
+    let context: CanvasRenderingContext2D | null = null;
+    try {
+      context = canvas.getContext("2d", { alpha: true });
+    } catch {
+      return () => {
+        root.removeAttribute("data-season");
+      };
+    }
+    if (!context) {
+      return () => {
+        root.removeAttribute("data-season");
+      };
+    }
 
+    const ctx = context;
     let width = window.innerWidth;
     let height = window.innerHeight;
     let particles: Particle[] = [];
@@ -145,7 +179,7 @@ export function SeasonTheme() {
       canvas.height = Math.max(1, Math.floor(height * dpr));
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       particles = Array.from({ length: particleCount(season) }, () =>
         makeParticle(season, width, height),
       );
@@ -153,22 +187,32 @@ export function SeasonTheme() {
 
     const tick = () => {
       if (!running) return;
-      context.clearRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
       for (const particle of particles) {
         particle.phase += 0.012;
-        particle.y += particle.speed;
-        particle.x += Math.sin(particle.phase) * particle.drift;
-        if (season !== "winter") {
-          particle.x += particle.drift * 0.45;
-          particle.rotation += particle.spin;
-        }
-        if (particle.y > height + 12) {
-          particle.y = -12;
-          particle.x = Math.random() * width;
+        if (season === "summer") {
+          particle.y -= particle.speed * 0.35;
+          particle.x += Math.sin(particle.phase) * particle.drift;
+          particle.opacity = 0.28 + (Math.sin(particle.phase) + 1) * 0.16;
+          if (particle.y < -16) {
+            particle.y = height + 12;
+            particle.x = Math.random() * width;
+          }
+        } else {
+          particle.y += particle.speed;
+          particle.x += Math.sin(particle.phase) * particle.drift;
+          if (season !== "winter") {
+            particle.x += particle.drift * 0.45;
+            particle.rotation += particle.spin;
+          }
+          if (particle.y > height + 12) {
+            particle.y = -12;
+            particle.x = Math.random() * width;
+          }
         }
         if (particle.x > width + 12) particle.x = -12;
         if (particle.x < -12) particle.x = width + 12;
-        drawParticle(context, season, particle);
+        drawParticle(ctx, season, particle);
       }
       frame = window.requestAnimationFrame(tick);
     };
@@ -184,6 +228,12 @@ export function SeasonTheme() {
       window.cancelAnimationFrame(frame);
     };
 
+    const clearCanvas = () => {
+      stop();
+      ctx.clearRect(0, 0, width, height);
+      canvas.classList.remove("is-ready");
+    };
+
     const onVisibility = () => {
       if (document.hidden) stop();
       else start();
@@ -196,15 +246,31 @@ export function SeasonTheme() {
       }, 80);
     };
 
+    const motionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onMotionChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        window.clearTimeout(fadeTimer);
+        clearCanvas();
+      } else {
+        canvas.classList.add("is-ready");
+        start();
+      }
+    };
+
     resize();
-    fadeTimer = window.setTimeout(() => {
-      canvas.classList.add("is-ready");
-      start();
-    }, seasonConfig.overlayDelayMs);
+    if (!prefersReducedMotion()) {
+      fadeTimer = window.setTimeout(() => {
+        canvas.classList.add("is-ready");
+        start();
+      }, seasonConfig.overlayDelayMs);
+    } else {
+      clearCanvas();
+    }
 
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("resize", onResize);
     window.addEventListener("orientationchange", onResize);
+    motionMedia.addEventListener("change", onMotionChange);
 
     return () => {
       stop();
@@ -213,6 +279,7 @@ export function SeasonTheme() {
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("orientationchange", onResize);
+      motionMedia.removeEventListener("change", onMotionChange);
       canvas.classList.remove("is-ready");
       root.removeAttribute("data-season");
     };

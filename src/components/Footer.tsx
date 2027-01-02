@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
+import { PhotoCredit } from "@/components/PhotoCredit";
 import { navLinks, siteConfig } from "@/lib/site-data";
 
 export function Footer() {
@@ -76,6 +77,7 @@ export function Footer() {
 
       <div className="border-t border-white/10 py-6 text-center text-xs text-white/70">
         © {year} {siteConfig.name}. All rights reserved.
+        <PhotoCredit />
       </div>
     </footer>
   );

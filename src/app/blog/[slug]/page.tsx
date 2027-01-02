@@ -74,10 +74,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     .slice(0, 2);
 
   return (
-    <PageBackground
-      image={post.coverImage.src}
-      imageAlt={post.coverImage.alt}
-    >
+    <PageBackground page="blog">
       <PageHero
         eyebrow={post.category}
         title={post.title}

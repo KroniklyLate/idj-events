@@ -142,20 +142,22 @@ These effects are layout-level and run site-wide where the element exists. Conte
 
 ## Seasonal theme
 
-Season is computed on the client after mount from the visitor’s local date. Config lives in `src/lib/seasons.ts`.
+Season is computed on the client from the visitor’s local date. Config lives in `src/lib/seasons.ts`. A blocking boot script sets `data-season` before paint so only the active season’s photo is requested.
 
 | Season | Window | Particles (desktop / mobile) | Background |
 | --- | --- | --- | --- |
-| Winter | Black Friday until the spring switch | 36 / 18 snow | Cool icy tint |
-| Spring/Summer | 14 days before Western Easter through August 31 | 16 / 9 petals | Warm golden-hour tint |
-| Fall | September 1 through US Thanksgiving, inclusive | 12 / 7 leaves | Warm amber tint |
+| Winter | Black Friday until the spring switch | 36 / 18 snow | Cool icy tint `rgba(168, 206, 230, 0.14)` |
+| Spring | 14 days before Western Easter through May 31 | 16 / 9 petals | Soft green/blush tint `rgba(180, 215, 170, 0.12)` |
+| Summer | June 1 through August 31 | 14 / 8 bokeh glints | Warm golden tint `rgba(232, 184, 109, 0.12)` |
+| Fall | September 1 through US Thanksgiving, inclusive | 12 / 7 leaves | Warm amber tint `rgba(180, 92, 42, 0.14)` |
 
-- Easter uses the Anonymous Gregorian algorithm. 2027 spring starts March 14 (Easter March 28). 2028 spring starts April 2 (Easter April 16).
+- Easter uses the Anonymous Gregorian algorithm. 2027 spring starts March 14 (Easter March 28). 2028 spring starts April 2 (Easter April 16). 2029 spring starts March 18 (Easter April 1).
+- May 31 stays in spring. June 1 starts summer.
 - Thanksgiving is the 4th Thursday of November. Fall includes that day. Winter starts the next day, Black Friday. 2027: Thanksgiving November 25, winter starts November 26. 2028: Thanksgiving November 23, winter starts November 24.
-- Change `springLeadDays`, the August 31 / September 1 bounds, the Thanksgiving month/weekday/nth rule, and `winterStartOffsetDays` in `src/lib/seasons.ts`.
-- `?season=winter|spring|fall` is a visual QA override. Canonical URLs stay unchanged, so the override is not indexed as different content.
-- One canvas overlay, `pointer-events: none`, `aria-hidden`, DPR capped, paused when the tab is hidden. Particles fade in about 1s after the hero entrance.
-- Tints use `--season-tint`, `--season-accent-glow`, and `--season-overlay` on the existing photos. No new photography. Optional `heroImage` per season is currently unset and falls back to the page photo.
+- Change `springLeadDays`, `springEnd`, `summerStart`, `summerEnd`, `fallStart`, the Thanksgiving month/weekday/nth rule, and `winterStartOffsetDays` in `src/lib/seasons.ts`.
+- `?season=winter|spring|summer|fall` is a visual QA override. Canonical URLs stay unchanged, so the override is not indexed as different content.
+- One canvas overlay, `pointer-events: none`, `aria-hidden`, DPR capped, paused when the tab is hidden. Particles fade in about 1s after the hero entrance. If `prefers-reduced-motion` switches to reduce, the loop stops and the canvas is cleared.
+- Each page loads one Lake Tahoe photo for the active season only. Credits live in the footer, `/photo-credits`, and `PHOTO-CREDITS.md`.
 - Brand colors, copy, prices, links, gold CTAs, and sparkle stay the same in every season.
 - Reduced motion turns the particles off. Static tints may remain.
 

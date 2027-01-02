@@ -11,11 +11,7 @@ import {
   OPS_CALENDAR_ORIGIN,
   type CalendarEvent,
 } from "@/lib/calendar";
-import {
-  createPageMetadata,
-  heroImages,
-  siteConfig,
-} from "@/lib/site-data";
+import { createPageMetadata, siteConfig } from "@/lib/site-data";
 
 export const revalidate = 120;
 
@@ -71,10 +67,7 @@ export default async function CalendarPage() {
   };
 
   return (
-    <PageBackground
-      image={heroImages.calendar.src}
-      imageAlt={heroImages.calendar.alt}
-    >
+    <PageBackground page="calendar">
       <JsonLd data={jsonLd} />
       <PageHero
         eyebrow="Calendar"

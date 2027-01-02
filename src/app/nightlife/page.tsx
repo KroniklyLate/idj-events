@@ -2,16 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { KroniklyLateSitePreview } from "@/components/KroniklyLateSitePreview";
 import { PageBackground } from "@/components/PageBackground";
-import { createPageMetadata, heroImages, siteConfig } from "@/lib/site-data";
+import { createPageMetadata, siteConfig } from "@/lib/site-data";
 
 export const metadata: Metadata = createPageMetadata("nightlife");
 
 export default function NightlifePage() {
   return (
-    <PageBackground
-      image={heroImages.calendar.src}
-      imageAlt={heroImages.calendar.alt}
-    >
+    <PageBackground page="nightlife">
       <section data-hero="" className="mx-auto max-w-4xl px-4 pt-16 pb-24 sm:px-6 lg:px-8">
         <div className="mb-10 text-center">
           <p className="hero-enter-title text-on-image text-xs font-semibold tracking-[0.2em] text-gold-300 uppercase sm:text-sm">

@@ -56,6 +56,9 @@ export function PublicCalendar({
   );
   const [error, setError] = useState<string | null>(null);
   const detailRef = useRef<HTMLDivElement>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const requestIdRef = useRef(0);
+  const visibleMonthRef = useRef({ year: initialYear, monthIndex0: initialMonthIndex0 });
 
   const { from, to } = monthBounds(year, monthIndex0);
   const monthLabel = new Date(year, monthIndex0, 1).toLocaleDateString("en-US", {
@@ -82,51 +85,81 @@ export function PublicCalendar({
 
   useEffect(() => {
     if (initialEvents.length > 0) return;
-    let cancelled = false;
-    const bounds = monthBounds(initialYear, initialMonthIndex0);
-    fetch(`/api/calendar?from=${bounds.from}&to=${bounds.to}&site=${site}`)
-      .then((res) => {
+
+    abortControllerRef.current?.abort();
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+    const requestId = ++requestIdRef.current;
+    const requestedYear = initialYear;
+    const requestedMonth = initialMonthIndex0;
+    const bounds = monthBounds(requestedYear, requestedMonth);
+
+    void (async () => {
+      setLoading(true);
+      try {
+        const res = await fetch(
+          `/api/calendar?from=${bounds.from}&to=${bounds.to}&site=${site}`,
+          { signal: controller.signal },
+        );
         if (!res.ok) throw new Error("Could not load this month");
-        return res.json() as Promise<{ events?: CalendarEvent[] }>;
-      })
-      .then((body) => {
-        if (cancelled) return;
+        const body = (await res.json()) as { events?: CalendarEvent[] };
+        if (controller.signal.aborted || requestId !== requestIdRef.current) return;
+        if (
+          visibleMonthRef.current.year !== requestedYear ||
+          visibleMonthRef.current.monthIndex0 !== requestedMonth
+        ) {
+          return;
+        }
         const next = body.events || [];
         setEvents(next);
         setSelected(next[0]?.date ?? null);
         setError(null);
-      })
-      .catch((err: unknown) => {
-        if (cancelled) return;
+      } catch (err: unknown) {
+        if (controller.signal.aborted || requestId !== requestIdRef.current) return;
         setError(err instanceof Error ? err.message : "Could not load this month");
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
+      } finally {
+        if (!controller.signal.aborted && requestId === requestIdRef.current) {
+          setLoading(false);
+        }
+      }
+    })();
+
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, [initialEvents.length, initialYear, initialMonthIndex0, site]);
 
   async function go(delta: number) {
+    abortControllerRef.current?.abort();
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+    const requestId = ++requestIdRef.current;
+
     const next = shiftMonth(year, monthIndex0, delta);
     const bounds = monthBounds(next.year, next.monthIndex0);
     setLoading(true);
     setError(null);
+
     try {
       const res = await fetch(
         `/api/calendar?from=${bounds.from}&to=${bounds.to}&site=${site}`,
+        { signal: controller.signal },
       );
       if (!res.ok) throw new Error("Could not load this month");
       const body = (await res.json()) as { events?: CalendarEvent[] };
+      if (controller.signal.aborted || requestId !== requestIdRef.current) return;
+      visibleMonthRef.current = { year: next.year, monthIndex0: next.monthIndex0 };
       setYear(next.year);
       setMonthIndex0(next.monthIndex0);
       setEvents(body.events || []);
       setSelected(body.events?.[0]?.date ?? null);
-    } catch (err) {
+    } catch (err: unknown) {
+      if (controller.signal.aborted || requestId !== requestIdRef.current) return;
       setError(err instanceof Error ? err.message : "Could not load this month");
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted && requestId === requestIdRef.current) {
+        setLoading(false);
+      }
     }
   }
 
@@ -139,8 +172,8 @@ export function PublicCalendar({
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-      <div className="glass-panel p-3 sm:p-6">
-        <div className="mb-4 flex items-center justify-between gap-3">
+      <div className="glass-panel px-0.5 py-3 sm:p-6">
+        <div className="mb-4 flex items-center justify-between gap-3 px-2 sm:px-0">
           <button
             type="button"
             onClick={() => go(-1)}
@@ -161,15 +194,15 @@ export function PublicCalendar({
             Next {"\u2192"}
           </button>
         </div>
-        {error && <p className="mb-3 text-base text-red-700">{error}</p>}
-        <div className="grid grid-cols-7 gap-1 text-center text-xs font-semibold tracking-wide text-slate-500 uppercase">
+        {error && <p className="mb-3 px-2 text-base text-red-700 sm:px-0">{error}</p>}
+        <div className="grid grid-cols-7 gap-0.5 text-center text-xs font-semibold tracking-wide text-slate-500 uppercase sm:gap-1">
           {WEEKDAYS.map((day) => (
             <div key={day} className="py-2">
               {day}
             </div>
           ))}
         </div>
-        <div className="grid grid-cols-7 gap-1">
+        <div className="grid grid-cols-7 gap-0.5 sm:gap-1">
           {cells.map((iso, index) => {
             if (!iso) {
               return <div key={`empty-${index}`} className="min-h-12" />;
@@ -216,8 +249,8 @@ export function PublicCalendar({
             );
           })}
         </div>
-        <p className="mt-3 text-xs text-slate-500">
-          {loading ? "Loadingâ€¦" : `${from} â€“ ${to}`}
+        <p className="mt-3 px-2 text-xs text-slate-500 sm:px-0">
+          {loading ? "Loading\u2026" : `${from} \u2013 ${to}`}
         </p>
       </div>
 
@@ -266,7 +299,7 @@ export function PublicCalendar({
                     <p className="text-xs text-slate-600">
                       {formatLongDate(event.date)}
                       {!isBusyEvent(event) && event.start_time
-                        ? ` Â· ${event.start_time}`
+                        ? ` \u00b7 ${event.start_time}`
                         : ""}
                     </p>
                   </button>
@@ -310,7 +343,7 @@ function EventCard({
     <article>
       <p className="text-xs font-semibold tracking-wide text-gold-on-dark uppercase">
         {event.event_type_label}
-        {event.recurring ? " Â· weekly" : ""}
+        {event.recurring ? " \u00b7 weekly" : ""}
       </p>
       <h3 className="mt-1 scroll-mt-28 font-display text-xl font-semibold text-navy-900">
         {event.title}
@@ -318,13 +351,13 @@ function EventCard({
       {(event.start_time || event.end_time) && (
         <p className="mt-1 text-base text-navy-800">
           {event.start_time || "TBD"}
-          {event.end_time ? ` â€“ ${event.end_time}` : ""}
+          {event.end_time ? ` \u2013 ${event.end_time}` : ""}
         </p>
       )}
       {event.venue_name && (
         <p className="mt-1 text-base text-slate-700">
           {event.venue_name}
-          {event.venue_address ? ` â€” ${event.venue_address}` : ""}
+          {event.venue_address ? ` \u2014 ${event.venue_address}` : ""}
         </p>
       )}
       {event.blurb && (

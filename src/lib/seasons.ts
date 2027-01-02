@@ -4,7 +4,7 @@
  * Change the month/day boundaries, Easter lead time, and Thanksgiving rule here.
  */
 
-export type SeasonId = "winter" | "spring" | "fall";
+export type SeasonId = "winter" | "spring" | "summer" | "fall";
 
 export type MonthDay = {
   month: number;
@@ -12,9 +12,11 @@ export type MonthDay = {
 };
 
 export const seasonConfig = {
-  /** Days before Western Easter when spring/summer begins. */
+  /** Days before Western Easter when spring begins. */
   springLeadDays: 14,
-  springSummerEnd: { month: 8, day: 31 } satisfies MonthDay,
+  springEnd: { month: 5, day: 31 } satisfies MonthDay,
+  summerStart: { month: 6, day: 1 } satisfies MonthDay,
+  summerEnd: { month: 8, day: 31 } satisfies MonthDay,
   fallStart: { month: 9, day: 1 } satisfies MonthDay,
   /** US Thanksgiving: nth weekday of this month. 4 = Thursday. */
   thanksgivingMonth: 11,
@@ -30,20 +32,12 @@ export const seasonConfig = {
   particles: {
     winter: { desktop: 36, mobile: 18 },
     spring: { desktop: 16, mobile: 9 },
+    summer: { desktop: 14, mobile: 8 },
     fall: { desktop: 12, mobile: 7 },
   },
-  /**
-   * Optional hero photo per season. Leave null to keep the existing page photo.
-   * Set a public path later, e.g. "/images/hero-winter.jpg".
-   */
-  heroImage: {
-    winter: null,
-    spring: null,
-    fall: null,
-  } as Record<SeasonId, string | null>,
 };
 
-const SEASON_IDS: SeasonId[] = ["winter", "spring", "fall"];
+const SEASON_IDS: SeasonId[] = ["winter", "spring", "summer", "fall"];
 
 function compareMonthDay(month: number, day: number, bound: MonthDay) {
   if (month !== bound.month) return month - bound.month;
@@ -136,8 +130,12 @@ export function seasonForDate(date: Date): SeasonId {
     return "winter";
   }
 
-  if (compareMonthDay(month, day, seasonConfig.springSummerEnd) <= 0) {
+  if (compareMonthDay(month, day, seasonConfig.springEnd) <= 0) {
     return "spring";
+  }
+
+  if (compareMonthDay(month, day, seasonConfig.summerEnd) <= 0) {
+    return "summer";
   }
 
   if (
@@ -163,10 +161,6 @@ export function parseSeasonOverride(search: string): SeasonId | null {
 
 export function resolveSeason(date: Date, search = ""): SeasonId {
   return parseSeasonOverride(search) ?? seasonForDate(date);
-}
-
-export function seasonHeroImage(season: SeasonId, fallback: string) {
-  return seasonConfig.heroImage[season] ?? fallback;
 }
 
 export function isSeasonId(value: string | null | undefined): value is SeasonId {

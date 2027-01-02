@@ -9,7 +9,6 @@ import { SectionHeading } from "@/components/SectionHeading";
 import {
   commitmentPoints,
   createPageMetadata,
-  heroImages,
   packages,
   reviewLinks,
   services,
@@ -25,10 +24,7 @@ export default function HomePage() {
   );
 
   return (
-    <PageBackground
-      image={heroImages.home.src}
-      imageAlt={heroImages.home.alt}
-    >
+    <PageBackground page="home">
       <PageHero
         eyebrow="Lake Tahoe · Weddings · Celebrations"
         title={

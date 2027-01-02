@@ -5,7 +5,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { ContactForm } from "@/components/ContactForm";
 import { PageBackground } from "@/components/PageBackground";
 import { PageHero } from "@/components/PageHero";
-import { createPageMetadata, heroImages, siteConfig } from "@/lib/site-data";
+import { createPageMetadata, siteConfig } from "@/lib/site-data";
 
 export const metadata: Metadata = createPageMetadata("contact");
 
@@ -19,10 +19,7 @@ function ContactFormFallback() {
 
 export default function ContactPage() {
   return (
-    <PageBackground
-      image={heroImages.contact.src}
-      imageAlt={heroImages.contact.alt}
-    >
+    <PageBackground page="contact">
       <PageHero
         eyebrow="Contact"
         title="Let's plan your celebration"
