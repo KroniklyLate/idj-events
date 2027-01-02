@@ -1,10 +1,5 @@
+@import "../styles/tokens.css";
 @import "tailwindcss";
-
-:root {
-  color-scheme: dark;
-  --background: #0c1929;
-  --foreground: #ffffff;
-}
 
 @theme inline {
   --color-background: var(--background);
@@ -12,34 +7,151 @@
   --font-sans: var(--font-source-sans);
   --font-display: var(--font-cormorant);
 
-  --color-navy-800: #1e3a5f;
-  --color-navy-900: #152a45;
-  --color-navy-950: #0c1929;
+  --color-navy-800: var(--ds-brand-navy-800);
+  --color-navy-900: var(--ds-brand-navy-900);
+  --color-navy-950: var(--ds-brand-navy-950);
 
-  --color-lake-300: #93c5fd;
-  --color-lake-500: #3b82f6;
-  --color-lake-700: #1d4ed8;
-  --color-lake-800: #1e40af;
+  --color-lake-300: var(--ds-brand-lake-300);
+  --color-lake-500: var(--ds-brand-lake-500);
+  --color-lake-700: var(--ds-brand-lake-700);
+  --color-lake-800: var(--ds-brand-lake-800);
+  --color-lake-on-dark: var(--ds-brand-lake-on-dark);
 
-  --color-gold-300: #f0d78c;
-  --color-gold-400: #d4af37;
-  --color-gold-500: #c9a227;
-  --color-gold-600: #a8841e;
+  --color-gold-300: var(--ds-brand-gold-300);
+  --color-gold-400: var(--ds-brand-gold-400);
+  --color-gold-500: var(--ds-brand-gold-500);
+  --color-gold-600: var(--ds-brand-gold-600);
+  --color-gold-on-dark: var(--ds-brand-gold-on-dark);
+
+  --color-surface-0: var(--ds-surface-0);
+  --color-surface-1: var(--ds-surface-1);
+  --color-surface-2: var(--ds-surface-2);
+  --color-surface-3: var(--ds-surface-3);
+  --color-surface-input: var(--ds-surface-input);
+  --color-border-ui: var(--ds-border-ui);
+  --color-border-subtle: var(--ds-border-subtle);
+  --color-text-muted: var(--ds-text-muted);
+  --color-text-secondary: var(--ds-text-secondary);
+
+  --spacing: 0.25rem;
+
+  --text-xs: var(--ds-font-size-xs);
+  --text-xs--line-height: var(--ds-line-height-xs);
+  --text-sm: var(--ds-font-size-sm);
+  --text-sm--line-height: var(--ds-line-height-sm);
+  --text-base: var(--ds-font-size-md);
+  --text-base--line-height: var(--ds-line-height-md);
+  --text-lg: var(--ds-font-size-lg);
+  --text-lg--line-height: var(--ds-line-height-lg);
+  --text-xl: var(--ds-font-size-xl);
+  --text-xl--line-height: var(--ds-line-height-xl);
+  --text-2xl: var(--ds-font-size-2xl);
+  --text-2xl--line-height: var(--ds-line-height-2xl);
+  --text-3xl: var(--ds-font-size-3xl);
+  --text-3xl--line-height: var(--ds-line-height-3xl);
+  --text-4xl: var(--ds-font-size-4xl);
+  --text-4xl--line-height: var(--ds-line-height-4xl);
+  --text-5xl: var(--ds-font-size-5xl);
+  --text-6xl: var(--ds-font-size-6xl);
+
+  --radius-sm: var(--ds-radius-sm);
+  --radius-md: var(--ds-radius-md);
+  --radius-lg: var(--ds-radius-lg);
+  --radius-xl: var(--ds-radius-xl);
+
+  --ease-out: var(--ds-ease-out);
+  --default-transition-duration: var(--ds-duration-base);
 }
 
 html {
   color-scheme: dark;
-  background: #0c1929;
+  background: var(--ds-surface-0);
+}
+
+html[data-season="winter"] {
+  --season-tint: rgba(168, 206, 230, 0.14);
+  --season-accent-glow: rgba(186, 220, 255, 0.16);
+  --season-overlay: linear-gradient(
+    180deg,
+    rgba(168, 206, 230, 0.16) 0%,
+    rgba(12, 25, 41, 0.04) 55%,
+    rgba(140, 180, 210, 0.1) 100%
+  );
+}
+
+html[data-season="spring"] {
+  --season-tint: rgba(180, 215, 170, 0.12);
+  --season-accent-glow: rgba(196, 222, 176, 0.16);
+  --season-overlay: linear-gradient(
+    180deg,
+    rgba(180, 215, 170, 0.14) 0%,
+    rgba(12, 25, 41, 0.04) 55%,
+    rgba(232, 196, 196, 0.08) 100%
+  );
+}
+
+html[data-season="summer"] {
+  --season-tint: rgba(232, 184, 109, 0.12);
+  --season-accent-glow: rgba(240, 215, 140, 0.16);
+  --season-overlay: linear-gradient(
+    180deg,
+    rgba(232, 184, 109, 0.14) 0%,
+    rgba(12, 25, 41, 0.04) 55%,
+    rgba(201, 162, 39, 0.08) 100%
+  );
+}
+
+html[data-season="fall"] {
+  --season-tint: rgba(180, 92, 42, 0.14);
+  --season-accent-glow: rgba(212, 160, 23, 0.16);
+  --season-overlay: linear-gradient(
+    180deg,
+    rgba(180, 92, 42, 0.16) 0%,
+    rgba(12, 25, 41, 0.04) 55%,
+    rgba(146, 64, 14, 0.1) 100%
+  );
+}
+
+.hero-bg-season {
+  background: var(--season-overlay);
+  box-shadow: inset 0 0 120px var(--season-accent-glow);
+  pointer-events: none;
+}
+
+.season-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 700ms var(--ds-ease-standard);
+}
+
+.season-canvas.is-ready {
+  opacity: 1;
 }
 
 body {
-  background: #0c1929;
+  background: var(--ds-surface-0);
   color: var(--foreground);
   font-family: var(--font-source-sans), system-ui, sans-serif;
+  font-size: var(--ds-font-size-md);
+  line-height: var(--ds-line-height-md);
 }
 
 .font-display {
   font-family: var(--font-cormorant), Georgia, serif;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+  outline-offset: var(--ds-focus-ring-offset);
 }
 
 .text-on-image {
@@ -50,67 +162,1383 @@ body {
     0 0 40px rgba(0, 0, 0, 0.35);
 }
 
-.glass-panel {
-  border-radius: 1rem;
-  border: 1px solid rgba(240, 215, 140, 0.22);
-  background: rgba(10, 18, 32, 0.88);
+.glass-panel,
+.glass-panel-soft {
+  border-radius: var(--ds-radius-xl);
+  border: 1px solid var(--ds-brand-border-gold);
+  background: color-mix(in srgb, var(--ds-surface-2) 92%, transparent);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-  color: #e8eef7;
+  box-shadow: var(--ds-shadow-panel);
+  color: var(--ds-text-secondary);
 }
 
 .glass-panel-soft {
-  border-radius: 1rem;
-  border: 1px solid rgba(240, 215, 140, 0.18);
-  background: rgba(10, 18, 32, 0.78);
+  background: color-mix(in srgb, var(--ds-surface-2) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
-  color: #e8eef7;
+}
+
+@media (max-width: 359px) {
+  .calendar-panel {
+    border-left-width: 0;
+    border-right-width: 0;
+    border-radius: 0;
+  }
 }
 
 .glass-panel :is(.text-navy-900, .text-navy-800),
 .glass-panel-soft :is(.text-navy-900, .text-navy-800) {
-  color: #f0d78c;
+  color: var(--ds-brand-gold-on-dark);
 }
 .glass-panel :is(.text-slate-500, .text-slate-600, .text-slate-700),
 .glass-panel-soft :is(.text-slate-500, .text-slate-600, .text-slate-700) {
-  color: #c5d0e0;
+  color: var(--ds-text-muted);
+}
+.glass-panel :is(.text-lake-700, .text-lake-800),
+.glass-panel-soft :is(.text-lake-700, .text-lake-800) {
+  color: var(--ds-brand-lake-on-dark);
+}
+.glass-panel :is(.text-gold-600, .text-gold-700),
+.glass-panel-soft :is(.text-gold-600, .text-gold-700) {
+  color: var(--ds-brand-gold-on-dark);
 }
 .glass-panel :is(input, textarea, select),
 .glass-panel-soft :is(input, textarea, select) {
-  background: #0e1626;
-  border-color: #3a4d68;
-  color: #e8eef7;
+  background: var(--ds-surface-input);
+  border-color: var(--ds-border-ui);
+  color: var(--ds-text-secondary);
 }
 .glass-panel :is(input, textarea, select)::placeholder,
 .glass-panel-soft :is(input, textarea, select)::placeholder {
-  color: #8aa0b8;
+  color: var(--ds-text-muted);
 }
 .glass-panel .bg-red-50,
 .glass-panel-soft .bg-red-50 {
-  background: #3a1c1c;
+  background: var(--ds-danger-surface);
 }
 .glass-panel .text-red-700,
 .glass-panel-soft .text-red-700 {
-  color: #feb2b2;
+  color: var(--ds-danger);
 }
 .glass-panel .border-slate-300,
 .glass-panel-soft .border-slate-300 {
-  border-color: #3a4d68;
+  border-color: var(--ds-border-ui);
 }
 
 .link-on-image {
-  color: #f0d78c;
+  color: var(--ds-brand-gold-300);
   font-weight: 600;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
   transition: color 0.2s ease;
+  min-height: var(--ds-tap-min);
+  display: inline-flex;
+  align-items: center;
 }
 
 .link-on-image:hover {
   color: #ffffff;
 }
-/* Calendar day cells / chips: never use light fills on dark glass */
+
 .glass-panel .bg-white,
 .glass-panel-soft .bg-white {
-  background-color: rgba(12, 25, 41, 0.92);
+  background-color: color-mix(in srgb, var(--ds-surface-0) 92%, transparent);
+}
+
+@layer components {
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--ds-tap-min);
+  padding: var(--ds-space-3) var(--ds-space-6);
+  border-radius: var(--ds-radius-full);
+  font-size: var(--ds-font-size-md);
+  font-weight: 600;
+  line-height: var(--ds-line-height-sm);
+  box-shadow: var(--ds-shadow-panel);
+  transform: translateY(0) scale(1);
+  transition:
+    background-color var(--ds-duration-base) var(--ds-ease-standard),
+    border-color var(--ds-duration-base) var(--ds-ease-standard),
+    color var(--ds-duration-base) var(--ds-ease-standard),
+    opacity var(--ds-duration-base) var(--ds-ease-standard),
+    transform var(--ds-duration-press) var(--ds-ease-out),
+    box-shadow var(--ds-duration-base) var(--ds-ease-out);
+}
+
+.btn,
+.card-interactive,
+.press-feedback,
+button,
+a.btn {
+  touch-action: manipulation;
+}
+
+.btn:active:not(:disabled),
+.btn.is-pressed:not(:disabled) {
+  transform: translateY(0) scale(var(--ds-press-scale));
+  transition-duration:
+    var(--ds-duration-base),
+    var(--ds-duration-base),
+    var(--ds-duration-base),
+    var(--ds-duration-base),
+    var(--ds-duration-press),
+    var(--ds-duration-press);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-primary {
+  background: var(--ds-brand-gold-500);
+  color: var(--ds-text-on-brand);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--ds-brand-gold-400);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(240, 215, 140, 0.45);
+  background: rgba(12, 25, 41, 0.72);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--ds-brand-gold-400);
+  background: rgba(18, 32, 51, 0.88);
+}
+
+.btn-navy {
+  background: var(--ds-brand-navy-900);
+  color: #ffffff;
+}
+
+.btn-navy:hover:not(:disabled) {
+  background: var(--ds-brand-navy-800);
+}
+
+.btn-ghost {
+  border: 1px solid var(--ds-border-ui);
+  background: color-mix(in srgb, var(--ds-surface-0) 70%, transparent);
+  color: var(--ds-brand-gold-300);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--ds-brand-gold-400);
+  background: var(--ds-surface-3);
+}
+}
+
+.field {
+  width: 100%;
+  min-height: var(--ds-tap-min);
+  border-radius: var(--ds-radius-md);
+  border: 1px solid var(--ds-border-ui);
+  background: var(--ds-surface-input);
+  color: var(--ds-text-secondary);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  font-size: var(--ds-font-size-md);
+  line-height: var(--ds-line-height-md);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.field::placeholder {
+  color: var(--ds-text-muted);
+  opacity: 1;
+}
+
+.field:hover:not(:disabled):not(:focus-visible) {
+  border-color: var(--ds-border-strong);
+  background: color-mix(in srgb, var(--ds-surface-input) 80%, var(--ds-surface-3));
+}
+
+.field:focus-visible {
+  border-color: var(--ds-brand-gold-400);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-brand-gold-400) 45%, transparent);
+}
+
+.field:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  background: var(--ds-surface-1);
+}
+
+.field:user-invalid,
+.field[aria-invalid="true"] {
+  border-color: var(--ds-danger-border);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-danger-border) 35%, transparent);
+}
+
+textarea.field {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.tap-target {
+  min-height: var(--ds-tap-min);
+  min-width: var(--ds-tap-min);
+}
+
+.card-interactive {
+  transform: translateY(0) scale(1);
+  transition:
+    transform var(--ds-duration-press) var(--ds-ease-out),
+    box-shadow var(--ds-duration-base) var(--ds-ease-out),
+    border-color var(--ds-duration-base) var(--ds-ease-standard);
+}
+
+.card-interactive:active,
+.card-interactive.is-pressed {
+  transform: translateY(0) scale(var(--ds-press-scale));
+}
+
+.press-feedback {
+  transform: scale(1);
+  transition:
+    transform var(--ds-duration-press) var(--ds-ease-out),
+    background-color var(--ds-duration-base) var(--ds-ease-standard),
+    border-color var(--ds-duration-base) var(--ds-ease-standard),
+    color var(--ds-duration-base) var(--ds-ease-standard);
+}
+
+.press-feedback:active:not(:disabled),
+.press-feedback.is-pressed:not(:disabled) {
+  transform: scale(var(--ds-press-scale));
+}
+
+.btn-press-only:hover,
+.btn-press-only:active {
+  box-shadow: var(--ds-shadow-panel);
+}
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled):not(.btn-press-only) {
+    transform: translateY(var(--ds-lift-y)) scale(1);
+    box-shadow: var(--ds-shadow-lift);
+    transition-duration:
+      var(--ds-duration-base),
+      var(--ds-duration-base),
+      var(--ds-duration-base),
+      var(--ds-duration-base),
+      var(--ds-duration-base),
+      var(--ds-duration-base);
+  }
+
+  .btn:hover:not(:disabled):not(.btn-press-only):active {
+    transform: translateY(0) scale(var(--ds-press-scale));
+  }
+
+  .card-interactive:hover {
+    transform: translateY(var(--ds-lift-y)) scale(1);
+    box-shadow: var(--ds-shadow-lift);
+    transition-duration: var(--ds-duration-base), var(--ds-duration-base), var(--ds-duration-base);
+  }
+
+  .card-interactive:hover:active {
+    transform: translateY(0) scale(var(--ds-press-scale));
+  }
+}
+
+.sparkle-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sparkle-particle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  pointer-events: none;
+  background: var(--ds-sparkle-gold);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--ds-sparkle-gold) 80%, transparent);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+  animation: ds-sparkle var(--ds-duration-sparkle) var(--ds-ease-sparkle) forwards;
+}
+
+.sparkle-particle.is-white {
+  background: var(--ds-sparkle-white);
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  clip-path: none;
+  border-radius: 9999px;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes ds-sparkle {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(calc(var(--sparkle-dx) * 0.7), calc(var(--sparkle-dy) * 0.7)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sparkle-dx), var(--sparkle-dy)) scale(0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn:hover,
+  .btn:active,
+  .btn:hover:not(:disabled):not(.btn-press-only),
+  .btn:hover:not(:disabled):not(.btn-press-only):active,
+  .btn:active:not(:disabled),
+  .btn.is-pressed,
+  .card-interactive,
+  .card-interactive:hover,
+  .card-interactive:active,
+  .card-interactive.is-pressed,
+  .card-interactive:hover:active,
+  .press-feedback,
+  .press-feedback:active,
+  .press-feedback.is-pressed,
+  .press-feedback:active:not(:disabled) {
+    transform: none;
+    transition-property: color, background-color, border-color, opacity;
+    transition-duration: 0s;
+  }
+
+  .btn:hover:not(:disabled):not(.btn-press-only),
+  .card-interactive:hover {
+    box-shadow: var(--ds-shadow-panel);
+  }
+
+  .sparkle-layer,
+  .sparkle-particle,
+  .season-canvas {
+    display: none;
+    animation: none;
+  }
+}
+
+.site-header {
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  transition:
+    background-color var(--ds-duration-header) var(--ds-ease-standard),
+    border-color var(--ds-duration-header) var(--ds-ease-standard),
+    box-shadow var(--ds-duration-header) var(--ds-ease-standard);
+}
+
+.site-header.is-scrolled {
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+html.motion-ready .hero-enter-title,
+html.motion-ready .hero-enter-sub,
+html.motion-ready .hero-enter-cta {
+  animation: ds-rise var(--ds-duration-hero) var(--ds-ease-out) both;
+}
+
+html.motion-ready .hero-enter-sub {
+  animation-delay: var(--ds-hero-stagger);
+}
+
+html.motion-ready .hero-enter-cta {
+  animation-delay: calc(var(--ds-hero-stagger) * 2);
+}
+
+html.motion-ready .hero-bg-zoom {
+  transform: scale(1);
+  animation: ds-hero-zoom var(--ds-duration-zoom) var(--ds-ease-standard) forwards;
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  opacity: 0;
+}
+
+html.motion-ready .btn-shimmer::after {
+  animation: ds-shimmer var(--ds-duration-shimmer) var(--ds-ease-standard) var(--ds-shimmer-delay) 1 forwards;
+}
+
+html.motion-ready [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(var(--ds-reveal-rise));
+}
+
+html.motion-ready [data-reveal].is-revealed:not(.reveal-immediate) {
+  animation: ds-reveal var(--ds-duration-reveal) var(--ds-ease-out) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+main a:not(.btn):not(.link-on-image),
+footer a {
+  position: relative;
+}
+
+main a:not(.btn):not(.link-on-image)::after,
+footer a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--ds-brand-gold-400);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--ds-duration-base) var(--ds-ease-out);
+  pointer-events: none;
+}
+
+main a:not(.btn):not(.link-on-image):focus-visible::after,
+footer a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  main a:not(.btn):not(.link-on-image):hover::after,
+  footer a:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.calendar-today {
+  box-shadow: 0 0 0 1px var(--ds-brand-gold-400), 0 0 14px rgba(212, 175, 55, 0.45);
+  animation: ds-today-pulse 1.6s var(--ds-ease-standard) 2;
+}
+
+.success-check-circle,
+.success-check-mark {
+  stroke: var(--ds-brand-gold-400);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html.motion-ready .success-check-circle {
+  stroke-dasharray: 151;
+  stroke-dashoffset: 151;
+  animation: ds-draw var(--ds-duration-check) var(--ds-ease-out) forwards;
+}
+
+html.motion-ready .success-check-mark {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: ds-draw var(--ds-duration-check) var(--ds-ease-out) 160ms forwards;
+}
+
+@keyframes ds-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ds-hero-rise));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ds-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ds-reveal-rise));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ds-hero-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(var(--ds-hero-zoom));
+  }
+}
+
+@keyframes ds-shimmer {
+  0% {
+    opacity: 0;
+    transform: translateX(-130%);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(130%);
+  }
+}
+
+@keyframes ds-today-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px var(--ds-brand-gold-400), 0 0 10px rgba(212, 175, 55, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 2px var(--ds-brand-gold-300), 0 0 18px rgba(212, 175, 55, 0.55);
+  }
+}
+
+@keyframes ds-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready .hero-enter-title,
+  html.motion-ready .hero-enter-sub,
+  html.motion-ready .hero-enter-cta,
+  html.motion-ready .hero-bg-zoom,
+  html.motion-ready [data-reveal],
+  html.motion-ready [data-reveal]:not(.is-revealed),
+  .calendar-today {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  html.motion-ready .btn-shimmer::after {
+    animation: none;
+    opacity: 0;
+    transform: translateX(-130%);
+  }
+
+  html.motion-ready .success-check-circle,
+  html.motion-ready .success-check-mark {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .site-header,
+  main a:not(.btn):not(.link-on-image)::after,
+  footer a::after,
+  .season-canvas {
+    transition: none;
+  }
+
+  .season-canvas {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .btn,
+  .field,
+  .tap-target,
+  .link-on-image {
+    min-height: var(--ds-tap-mobile);
+  }
+
+  .tap-target {
+    min-width: var(--ds-tap-mobile);
+  }
+}
+
+.hero-bg-photo {
+  background-color: #0c1929;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+html[data-season="winter"] .hero-bg-photo[data-page="home"] {
+  background-image: url("/images/seasons/winter/home.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/winter/home.avif") type("image/avif"),
+    url("/images/seasons/winter/home.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/winter/home.avif") type("image/avif"),
+    url("/images/seasons/winter/home.webp") type("image/webp")
+  );
+}
+
+html[data-season="winter"] .hero-bg-photo[data-page="packages"] {
+  background-image: url("/images/seasons/winter/packages.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/winter/packages.avif") type("image/avif"),
+    url("/images/seasons/winter/packages.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/winter/packages.avif") type("image/avif"),
+    url("/images/seasons/winter/packages.webp") type("image/webp")
+  );
+}
+
+html[data-season="winter"] .hero-bg-photo[data-page="services"] {
+  background-image: url("/images/seasons/winter/services.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/winter/services.avif") type("image/avif"),
+    url("/images/seasons/winter/services.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/winter/services.avif") type("image/avif"),
+    url("/images/seasons/winter/services.webp") type("image/webp")
+  );
+}
+
+html[data-season="winter"] .hero-bg-photo[data-page="about"] {
+  background-image: url("/images/seasons/winter/about.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/winter/about.avif") type("image/avif"),
+    url("/images/seasons/winter/about.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/winter/about.avif") type("image/avif"),
+    url("/images/seasons/winter/about.webp") type("image/webp")
+  );
+}
+
+html[data-season="winter"] .hero-bg-photo[data-page="contact"] {
+  background-image: url("/images/seasons/winter/contact.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/winter/contact.avif") type("image/avif"),
+    url("/images/seasons/winter/contact.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/winter/contact.avif") type("image/avif"),
+    url("/images/seasons/winter/contact.webp") type("image/webp")
+  );
+}
+
+html[data-season="winter"] .hero-bg-photo[data-page="calendar"] {
+  background-image: url("/images/seasons/winter/calendar.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/winter/calendar.avif") type("image/avif"),
+    url("/images/seasons/winter/calendar.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/winter/calendar.avif") type("image/avif"),
+    url("/images/seasons/winter/calendar.webp") type("image/webp")
+  );
+}
+
+html[data-season="winter"] .hero-bg-photo[data-page="nightlife"] {
+  background-image: url("/images/seasons/winter/nightlife.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/winter/nightlife.avif") type("image/avif"),
+    url("/images/seasons/winter/nightlife.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/winter/nightlife.avif") type("image/avif"),
+    url("/images/seasons/winter/nightlife.webp") type("image/webp")
+  );
+}
+
+html[data-season="winter"] .hero-bg-photo[data-page="blog"] {
+  background-image: url("/images/seasons/winter/blog.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/winter/blog.avif") type("image/avif"),
+    url("/images/seasons/winter/blog.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/winter/blog.avif") type("image/avif"),
+    url("/images/seasons/winter/blog.webp") type("image/webp")
+  );
+}
+
+html[data-season="spring"] .hero-bg-photo[data-page="home"] {
+  background-image: url("/images/seasons/spring/home.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/spring/home.avif") type("image/avif"),
+    url("/images/seasons/spring/home.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/spring/home.avif") type("image/avif"),
+    url("/images/seasons/spring/home.webp") type("image/webp")
+  );
+}
+
+html[data-season="spring"] .hero-bg-photo[data-page="packages"] {
+  background-image: url("/images/seasons/spring/packages.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/spring/packages.avif") type("image/avif"),
+    url("/images/seasons/spring/packages.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/spring/packages.avif") type("image/avif"),
+    url("/images/seasons/spring/packages.webp") type("image/webp")
+  );
+}
+
+html[data-season="spring"] .hero-bg-photo[data-page="services"] {
+  background-image: url("/images/seasons/spring/services.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/spring/services.avif") type("image/avif"),
+    url("/images/seasons/spring/services.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/spring/services.avif") type("image/avif"),
+    url("/images/seasons/spring/services.webp") type("image/webp")
+  );
+}
+
+html[data-season="spring"] .hero-bg-photo[data-page="about"] {
+  background-image: url("/images/seasons/spring/about.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/spring/about.avif") type("image/avif"),
+    url("/images/seasons/spring/about.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/spring/about.avif") type("image/avif"),
+    url("/images/seasons/spring/about.webp") type("image/webp")
+  );
+}
+
+html[data-season="spring"] .hero-bg-photo[data-page="contact"] {
+  background-image: url("/images/seasons/spring/contact.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/spring/contact.avif") type("image/avif"),
+    url("/images/seasons/spring/contact.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/spring/contact.avif") type("image/avif"),
+    url("/images/seasons/spring/contact.webp") type("image/webp")
+  );
+}
+
+html[data-season="spring"] .hero-bg-photo[data-page="calendar"] {
+  background-image: url("/images/seasons/spring/calendar.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/spring/calendar.avif") type("image/avif"),
+    url("/images/seasons/spring/calendar.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/spring/calendar.avif") type("image/avif"),
+    url("/images/seasons/spring/calendar.webp") type("image/webp")
+  );
+}
+
+html[data-season="spring"] .hero-bg-photo[data-page="nightlife"] {
+  background-image: url("/images/seasons/spring/nightlife.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/spring/nightlife.avif") type("image/avif"),
+    url("/images/seasons/spring/nightlife.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/spring/nightlife.avif") type("image/avif"),
+    url("/images/seasons/spring/nightlife.webp") type("image/webp")
+  );
+}
+
+html[data-season="spring"] .hero-bg-photo[data-page="blog"] {
+  background-image: url("/images/seasons/spring/blog.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/spring/blog.avif") type("image/avif"),
+    url("/images/seasons/spring/blog.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/spring/blog.avif") type("image/avif"),
+    url("/images/seasons/spring/blog.webp") type("image/webp")
+  );
+}
+
+html[data-season="summer"] .hero-bg-photo[data-page="home"] {
+  background-image: url("/images/seasons/summer/home.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/summer/home.avif") type("image/avif"),
+    url("/images/seasons/summer/home.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/summer/home.avif") type("image/avif"),
+    url("/images/seasons/summer/home.webp") type("image/webp")
+  );
+}
+
+html[data-season="summer"] .hero-bg-photo[data-page="packages"] {
+  background-image: url("/images/seasons/summer/packages.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/summer/packages.avif") type("image/avif"),
+    url("/images/seasons/summer/packages.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/summer/packages.avif") type("image/avif"),
+    url("/images/seasons/summer/packages.webp") type("image/webp")
+  );
+}
+
+html[data-season="summer"] .hero-bg-photo[data-page="services"] {
+  background-image: url("/images/seasons/summer/services.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/summer/services.avif") type("image/avif"),
+    url("/images/seasons/summer/services.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/summer/services.avif") type("image/avif"),
+    url("/images/seasons/summer/services.webp") type("image/webp")
+  );
+}
+
+html[data-season="summer"] .hero-bg-photo[data-page="about"] {
+  background-image: url("/images/seasons/summer/about.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/summer/about.avif") type("image/avif"),
+    url("/images/seasons/summer/about.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/summer/about.avif") type("image/avif"),
+    url("/images/seasons/summer/about.webp") type("image/webp")
+  );
+}
+
+html[data-season="summer"] .hero-bg-photo[data-page="contact"] {
+  background-image: url("/images/seasons/summer/contact.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/summer/contact.avif") type("image/avif"),
+    url("/images/seasons/summer/contact.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/summer/contact.avif") type("image/avif"),
+    url("/images/seasons/summer/contact.webp") type("image/webp")
+  );
+}
+
+html[data-season="summer"] .hero-bg-photo[data-page="calendar"] {
+  background-image: url("/images/seasons/summer/calendar.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/summer/calendar.avif") type("image/avif"),
+    url("/images/seasons/summer/calendar.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/summer/calendar.avif") type("image/avif"),
+    url("/images/seasons/summer/calendar.webp") type("image/webp")
+  );
+}
+
+html[data-season="summer"] .hero-bg-photo[data-page="nightlife"] {
+  background-image: url("/images/seasons/summer/nightlife.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/summer/nightlife.avif") type("image/avif"),
+    url("/images/seasons/summer/nightlife.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/summer/nightlife.avif") type("image/avif"),
+    url("/images/seasons/summer/nightlife.webp") type("image/webp")
+  );
+}
+
+html[data-season="summer"] .hero-bg-photo[data-page="blog"] {
+  background-image: url("/images/seasons/summer/blog.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/summer/blog.avif") type("image/avif"),
+    url("/images/seasons/summer/blog.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/summer/blog.avif") type("image/avif"),
+    url("/images/seasons/summer/blog.webp") type("image/webp")
+  );
+}
+
+html[data-season="fall"] .hero-bg-photo[data-page="home"] {
+  background-image: url("/images/seasons/fall/home.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/fall/home.avif") type("image/avif"),
+    url("/images/seasons/fall/home.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/fall/home.avif") type("image/avif"),
+    url("/images/seasons/fall/home.webp") type("image/webp")
+  );
+}
+
+html[data-season="fall"] .hero-bg-photo[data-page="packages"] {
+  background-image: url("/images/seasons/fall/packages.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/fall/packages.avif") type("image/avif"),
+    url("/images/seasons/fall/packages.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/fall/packages.avif") type("image/avif"),
+    url("/images/seasons/fall/packages.webp") type("image/webp")
+  );
+}
+
+html[data-season="fall"] .hero-bg-photo[data-page="services"] {
+  background-image: url("/images/seasons/fall/services.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/fall/services.avif") type("image/avif"),
+    url("/images/seasons/fall/services.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/fall/services.avif") type("image/avif"),
+    url("/images/seasons/fall/services.webp") type("image/webp")
+  );
+}
+
+html[data-season="fall"] .hero-bg-photo[data-page="about"] {
+  background-image: url("/images/seasons/fall/about.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/fall/about.avif") type("image/avif"),
+    url("/images/seasons/fall/about.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/fall/about.avif") type("image/avif"),
+    url("/images/seasons/fall/about.webp") type("image/webp")
+  );
+}
+
+html[data-season="fall"] .hero-bg-photo[data-page="contact"] {
+  background-image: url("/images/seasons/fall/contact.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/fall/contact.avif") type("image/avif"),
+    url("/images/seasons/fall/contact.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/fall/contact.avif") type("image/avif"),
+    url("/images/seasons/fall/contact.webp") type("image/webp")
+  );
+}
+
+html[data-season="fall"] .hero-bg-photo[data-page="calendar"] {
+  background-image: url("/images/seasons/fall/calendar.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/fall/calendar.avif") type("image/avif"),
+    url("/images/seasons/fall/calendar.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/fall/calendar.avif") type("image/avif"),
+    url("/images/seasons/fall/calendar.webp") type("image/webp")
+  );
+}
+
+html[data-season="fall"] .hero-bg-photo[data-page="nightlife"] {
+  background-image: url("/images/seasons/fall/nightlife.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/fall/nightlife.avif") type("image/avif"),
+    url("/images/seasons/fall/nightlife.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/fall/nightlife.avif") type("image/avif"),
+    url("/images/seasons/fall/nightlife.webp") type("image/webp")
+  );
+}
+
+html[data-season="fall"] .hero-bg-photo[data-page="blog"] {
+  background-image: url("/images/seasons/fall/blog.webp");
+  background-image: -webkit-image-set(
+    url("/images/seasons/fall/blog.avif") type("image/avif"),
+    url("/images/seasons/fall/blog.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("/images/seasons/fall/blog.avif") type("image/avif"),
+    url("/images/seasons/fall/blog.webp") type("image/webp")
+  );
+}
+
+@media (max-width: 768px) {
+  html[data-season="winter"] .hero-bg-photo[data-page="home"] {
+    background-image: url("/images/seasons/winter/home-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/winter/home-mobile.avif") type("image/avif"),
+      url("/images/seasons/winter/home-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/winter/home-mobile.avif") type("image/avif"),
+      url("/images/seasons/winter/home-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="winter"] .hero-bg-photo[data-page="packages"] {
+    background-image: url("/images/seasons/winter/packages-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/winter/packages-mobile.avif") type("image/avif"),
+      url("/images/seasons/winter/packages-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/winter/packages-mobile.avif") type("image/avif"),
+      url("/images/seasons/winter/packages-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="winter"] .hero-bg-photo[data-page="services"] {
+    background-image: url("/images/seasons/winter/services-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/winter/services-mobile.avif") type("image/avif"),
+      url("/images/seasons/winter/services-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/winter/services-mobile.avif") type("image/avif"),
+      url("/images/seasons/winter/services-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="winter"] .hero-bg-photo[data-page="about"] {
+    background-image: url("/images/seasons/winter/about-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/winter/about-mobile.avif") type("image/avif"),
+      url("/images/seasons/winter/about-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/winter/about-mobile.avif") type("image/avif"),
+      url("/images/seasons/winter/about-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="winter"] .hero-bg-photo[data-page="contact"] {
+    background-image: url("/images/seasons/winter/contact-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/winter/contact-mobile.avif") type("image/avif"),
+      url("/images/seasons/winter/contact-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/winter/contact-mobile.avif") type("image/avif"),
+      url("/images/seasons/winter/contact-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="winter"] .hero-bg-photo[data-page="calendar"] {
+    background-image: url("/images/seasons/winter/calendar-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/winter/calendar-mobile.avif") type("image/avif"),
+      url("/images/seasons/winter/calendar-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/winter/calendar-mobile.avif") type("image/avif"),
+      url("/images/seasons/winter/calendar-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="winter"] .hero-bg-photo[data-page="nightlife"] {
+    background-image: url("/images/seasons/winter/nightlife-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/winter/nightlife-mobile.avif") type("image/avif"),
+      url("/images/seasons/winter/nightlife-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/winter/nightlife-mobile.avif") type("image/avif"),
+      url("/images/seasons/winter/nightlife-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="winter"] .hero-bg-photo[data-page="blog"] {
+    background-image: url("/images/seasons/winter/blog-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/winter/blog-mobile.avif") type("image/avif"),
+      url("/images/seasons/winter/blog-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/winter/blog-mobile.avif") type("image/avif"),
+      url("/images/seasons/winter/blog-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="spring"] .hero-bg-photo[data-page="home"] {
+    background-image: url("/images/seasons/spring/home-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/spring/home-mobile.avif") type("image/avif"),
+      url("/images/seasons/spring/home-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/spring/home-mobile.avif") type("image/avif"),
+      url("/images/seasons/spring/home-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="spring"] .hero-bg-photo[data-page="packages"] {
+    background-image: url("/images/seasons/spring/packages-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/spring/packages-mobile.avif") type("image/avif"),
+      url("/images/seasons/spring/packages-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/spring/packages-mobile.avif") type("image/avif"),
+      url("/images/seasons/spring/packages-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="spring"] .hero-bg-photo[data-page="services"] {
+    background-image: url("/images/seasons/spring/services-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/spring/services-mobile.avif") type("image/avif"),
+      url("/images/seasons/spring/services-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/spring/services-mobile.avif") type("image/avif"),
+      url("/images/seasons/spring/services-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="spring"] .hero-bg-photo[data-page="about"] {
+    background-image: url("/images/seasons/spring/about-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/spring/about-mobile.avif") type("image/avif"),
+      url("/images/seasons/spring/about-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/spring/about-mobile.avif") type("image/avif"),
+      url("/images/seasons/spring/about-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="spring"] .hero-bg-photo[data-page="contact"] {
+    background-image: url("/images/seasons/spring/contact-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/spring/contact-mobile.avif") type("image/avif"),
+      url("/images/seasons/spring/contact-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/spring/contact-mobile.avif") type("image/avif"),
+      url("/images/seasons/spring/contact-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="spring"] .hero-bg-photo[data-page="calendar"] {
+    background-image: url("/images/seasons/spring/calendar-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/spring/calendar-mobile.avif") type("image/avif"),
+      url("/images/seasons/spring/calendar-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/spring/calendar-mobile.avif") type("image/avif"),
+      url("/images/seasons/spring/calendar-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="spring"] .hero-bg-photo[data-page="nightlife"] {
+    background-image: url("/images/seasons/spring/nightlife-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/spring/nightlife-mobile.avif") type("image/avif"),
+      url("/images/seasons/spring/nightlife-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/spring/nightlife-mobile.avif") type("image/avif"),
+      url("/images/seasons/spring/nightlife-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="spring"] .hero-bg-photo[data-page="blog"] {
+    background-image: url("/images/seasons/spring/blog-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/spring/blog-mobile.avif") type("image/avif"),
+      url("/images/seasons/spring/blog-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/spring/blog-mobile.avif") type("image/avif"),
+      url("/images/seasons/spring/blog-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="summer"] .hero-bg-photo[data-page="home"] {
+    background-image: url("/images/seasons/summer/home-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/summer/home-mobile.avif") type("image/avif"),
+      url("/images/seasons/summer/home-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/summer/home-mobile.avif") type("image/avif"),
+      url("/images/seasons/summer/home-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="summer"] .hero-bg-photo[data-page="packages"] {
+    background-image: url("/images/seasons/summer/packages-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/summer/packages-mobile.avif") type("image/avif"),
+      url("/images/seasons/summer/packages-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/summer/packages-mobile.avif") type("image/avif"),
+      url("/images/seasons/summer/packages-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="summer"] .hero-bg-photo[data-page="services"] {
+    background-image: url("/images/seasons/summer/services-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/summer/services-mobile.avif") type("image/avif"),
+      url("/images/seasons/summer/services-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/summer/services-mobile.avif") type("image/avif"),
+      url("/images/seasons/summer/services-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="summer"] .hero-bg-photo[data-page="about"] {
+    background-image: url("/images/seasons/summer/about-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/summer/about-mobile.avif") type("image/avif"),
+      url("/images/seasons/summer/about-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/summer/about-mobile.avif") type("image/avif"),
+      url("/images/seasons/summer/about-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="summer"] .hero-bg-photo[data-page="contact"] {
+    background-image: url("/images/seasons/summer/contact-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/summer/contact-mobile.avif") type("image/avif"),
+      url("/images/seasons/summer/contact-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/summer/contact-mobile.avif") type("image/avif"),
+      url("/images/seasons/summer/contact-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="summer"] .hero-bg-photo[data-page="calendar"] {
+    background-image: url("/images/seasons/summer/calendar-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/summer/calendar-mobile.avif") type("image/avif"),
+      url("/images/seasons/summer/calendar-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/summer/calendar-mobile.avif") type("image/avif"),
+      url("/images/seasons/summer/calendar-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="summer"] .hero-bg-photo[data-page="nightlife"] {
+    background-image: url("/images/seasons/summer/nightlife-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/summer/nightlife-mobile.avif") type("image/avif"),
+      url("/images/seasons/summer/nightlife-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/summer/nightlife-mobile.avif") type("image/avif"),
+      url("/images/seasons/summer/nightlife-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="summer"] .hero-bg-photo[data-page="blog"] {
+    background-image: url("/images/seasons/summer/blog-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/summer/blog-mobile.avif") type("image/avif"),
+      url("/images/seasons/summer/blog-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/summer/blog-mobile.avif") type("image/avif"),
+      url("/images/seasons/summer/blog-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="fall"] .hero-bg-photo[data-page="home"] {
+    background-image: url("/images/seasons/fall/home-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/fall/home-mobile.avif") type("image/avif"),
+      url("/images/seasons/fall/home-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/fall/home-mobile.avif") type("image/avif"),
+      url("/images/seasons/fall/home-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="fall"] .hero-bg-photo[data-page="packages"] {
+    background-image: url("/images/seasons/fall/packages-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/fall/packages-mobile.avif") type("image/avif"),
+      url("/images/seasons/fall/packages-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/fall/packages-mobile.avif") type("image/avif"),
+      url("/images/seasons/fall/packages-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="fall"] .hero-bg-photo[data-page="services"] {
+    background-image: url("/images/seasons/fall/services-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/fall/services-mobile.avif") type("image/avif"),
+      url("/images/seasons/fall/services-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/fall/services-mobile.avif") type("image/avif"),
+      url("/images/seasons/fall/services-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="fall"] .hero-bg-photo[data-page="about"] {
+    background-image: url("/images/seasons/fall/about-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/fall/about-mobile.avif") type("image/avif"),
+      url("/images/seasons/fall/about-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/fall/about-mobile.avif") type("image/avif"),
+      url("/images/seasons/fall/about-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="fall"] .hero-bg-photo[data-page="contact"] {
+    background-image: url("/images/seasons/fall/contact-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/fall/contact-mobile.avif") type("image/avif"),
+      url("/images/seasons/fall/contact-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/fall/contact-mobile.avif") type("image/avif"),
+      url("/images/seasons/fall/contact-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="fall"] .hero-bg-photo[data-page="calendar"] {
+    background-image: url("/images/seasons/fall/calendar-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/fall/calendar-mobile.avif") type("image/avif"),
+      url("/images/seasons/fall/calendar-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/fall/calendar-mobile.avif") type("image/avif"),
+      url("/images/seasons/fall/calendar-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="fall"] .hero-bg-photo[data-page="nightlife"] {
+    background-image: url("/images/seasons/fall/nightlife-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/fall/nightlife-mobile.avif") type("image/avif"),
+      url("/images/seasons/fall/nightlife-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/fall/nightlife-mobile.avif") type("image/avif"),
+      url("/images/seasons/fall/nightlife-mobile.webp") type("image/webp")
+    );
+  }
+
+  html[data-season="fall"] .hero-bg-photo[data-page="blog"] {
+    background-image: url("/images/seasons/fall/blog-mobile.webp");
+    background-image: -webkit-image-set(
+      url("/images/seasons/fall/blog-mobile.avif") type("image/avif"),
+      url("/images/seasons/fall/blog-mobile.webp") type("image/webp")
+    );
+    background-image: image-set(
+      url("/images/seasons/fall/blog-mobile.avif") type("image/avif"),
+      url("/images/seasons/fall/blog-mobile.webp") type("image/webp")
+    );
+  }
+
 }

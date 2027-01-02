@@ -48,7 +48,7 @@ export function BrandLogo({
       <Link
         href={href}
         onClick={onClick}
-        className="group inline-flex shrink-0 transition-opacity hover:opacity-90"
+        className="tap-target group inline-flex shrink-0 items-center justify-center transition-opacity hover:opacity-90"
       >
         {image}
       </Link>

@@ -10,7 +10,6 @@ import {
   createPageMetadata,
   entertainmentAddOns,
   featuredVenues,
-  heroImages,
   packages,
   trustSignals,
   vendorPartners,
@@ -21,10 +20,7 @@ export const metadata: Metadata = createPageMetadata("packages");
 
 export default function PackagesPage() {
   return (
-    <PageBackground
-      image={heroImages.packages.src}
-      imageAlt={heroImages.packages.alt}
-    >
+    <PageBackground page="packages">
       <PageHero
         eyebrow="Packages & Pricing"
         title="Find the perfect fit for your day"

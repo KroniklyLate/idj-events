@@ -3,16 +3,13 @@ import { CTABanner } from "@/components/CTABanner";
 import { PageBackground } from "@/components/PageBackground";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
-import { createPageMetadata, faqs, heroImages, siteConfig } from "@/lib/site-data";
+import { createPageMetadata, faqs, siteConfig } from "@/lib/site-data";
 
 export const metadata: Metadata = createPageMetadata("about");
 
 export default function AboutPage() {
   return (
-    <PageBackground
-      image={heroImages.about.src}
-      imageAlt={heroImages.about.alt}
-    >
+    <PageBackground page="about">
       <PageHero
         eyebrow="About Us"
         title="Tahoe weddings, elevated"

@@ -10,7 +10,9 @@ type PackageCardProps = {
 export function PackageCard({ pkg, compact = false }: PackageCardProps) {
   return (
     <article
-      className={`glass-panel relative flex h-full flex-col p-6 transition hover:-translate-y-1 sm:p-8 ${
+      className={`glass-panel card-interactive relative flex h-full flex-col ${
+        compact ? "p-6" : "p-6 sm:p-8"
+      } ${
         pkg.highlight ? "ring-2 ring-gold-400/60" : ""
       }`}
     >
@@ -24,18 +26,18 @@ export function PackageCard({ pkg, compact = false }: PackageCardProps) {
         <h3 className="font-display text-xl font-semibold text-navy-900 sm:text-2xl">
           {pkg.name}
         </h3>
-        <p className="mt-2 font-display text-3xl font-bold text-lake-700">
+        <p className="mt-2 font-display text-3xl font-bold text-lake-on-dark">
           <CallForPrice />
         </p>
-        <p className="mt-2 text-sm font-medium text-slate-600">
+        <p className="mt-2 text-base font-medium text-slate-600">
           {pkg.hours} · {pkg.zones}
         </p>
       </div>
 
-      <ul className={`flex-1 space-y-3 ${compact ? "text-sm" : "text-sm sm:text-base"}`}>
+      <ul className="flex-1 space-y-3 text-base">
         {pkg.features.map((feature) => (
           <li key={feature} className="flex gap-3 text-slate-700">
-            <span className="mt-1 shrink-0 text-gold-600" aria-hidden="true">
+            <span className="mt-1 shrink-0 text-gold-on-dark" aria-hidden="true">
               ✦
             </span>
             <span>{feature}</span>
@@ -45,10 +47,8 @@ export function PackageCard({ pkg, compact = false }: PackageCardProps) {
 
       <Link
         href={`/contact?package=${pkg.slug}`}
-        className={`mt-8 inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition ${
-          pkg.highlight
-            ? "bg-gold-500 text-navy-950 hover:bg-gold-400"
-            : "bg-navy-900 text-white hover:bg-navy-800"
+        className={`btn mt-8 w-full ${
+          pkg.highlight ? "btn-primary" : "btn-navy"
         }`}
       >
         Request This Package

@@ -22,13 +22,13 @@ export function CTABanner() {
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link
             href="/contact"
-            className="inline-flex min-w-[200px] items-center justify-center rounded-full bg-gold-500 px-8 py-3.5 text-sm font-semibold text-navy-950 transition hover:bg-gold-400"
+            className="btn btn-primary min-w-[200px] px-8"
           >
             Get a Quote
           </Link>
           <a
             href={siteConfig.phoneHref}
-            className="inline-flex min-w-[200px] items-center justify-center rounded-full border border-white/50 bg-white/10 px-8 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+            className="btn btn-secondary min-w-[200px] px-8"
           >
             Call {siteConfig.phone}
           </a>

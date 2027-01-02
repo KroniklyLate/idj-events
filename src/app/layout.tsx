@@ -1,9 +1,14 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Cormorant_Garamond, Source_Sans_3 } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { MotionRoot } from "@/components/MotionRoot";
+import { SeasonTheme } from "@/components/SeasonTheme";
+import { SparkleLayer } from "@/components/SparkleLayer";
 import { getStructuredDataGraph } from "@/lib/structured-data";
 import { brandAssets, ogImageMeta, seo, siteConfig } from "@/lib/site-data";
 import "./globals.css";
@@ -19,6 +24,8 @@ const sourceSans = Source_Sans_3({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
+
+const seasonBoot = readFileSync(join(process.cwd(), "public/season-boot.js"), "utf8");
 
 export const metadata: Metadata = {
   title: {
@@ -61,11 +68,17 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${sourceSans.variable} h-full antialiased dark`}
     >
-      <body className="flex min-h-full flex-col">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: seasonBoot }} />
+      </head>
+      <body className="flex min-h-full flex-col text-base">
         <JsonLd data={getStructuredDataGraph()} />
+        <MotionRoot />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <SparkleLayer />
+        <SeasonTheme />
         <Analytics />
       </body>
     </html>

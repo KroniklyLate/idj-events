@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "node --experimental-strip-types --test src/lib/seasons.test.ts",
     "export-brand": "node scripts/export-brand-assets.mjs",
     "export-embroidery": "node scripts/export-embroidery-vector.mjs",
     "export-og": "node scripts/generate-og-image.mjs"

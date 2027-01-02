@@ -9,7 +9,7 @@ export function CallForPrice({ className = "" }: CallForPriceProps) {
   return (
     <a
       href={siteConfig.phoneHref}
-      className={`transition hover:underline ${className}`.trim()}
+      className={`inline-flex min-h-12 items-center transition hover:underline ${className}`.trim()}
       aria-label={`Call for price: ${siteConfig.phone}`}
     >
       Call for price

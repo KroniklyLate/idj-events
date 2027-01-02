@@ -9,7 +9,6 @@ import { SectionHeading } from "@/components/SectionHeading";
 import {
   commitmentPoints,
   createPageMetadata,
-  heroImages,
   packages,
   reviewLinks,
   services,
@@ -25,10 +24,7 @@ export default function HomePage() {
   );
 
   return (
-    <PageBackground
-      image={heroImages.home.src}
-      imageAlt={heroImages.home.alt}
-    >
+    <PageBackground page="home">
       <PageHero
         eyebrow="Lake Tahoe · Weddings · Celebrations"
         title={
@@ -41,16 +37,10 @@ export default function HomePage() {
         tall
       >
         <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-          <Link
-            href="/packages"
-            className="inline-flex items-center justify-center rounded-full bg-gold-500 px-8 py-3.5 text-sm font-semibold text-navy-950 transition hover:bg-gold-400"
-          >
+          <Link href="/packages" className="btn btn-primary px-8">
             View Packages
           </Link>
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center rounded-full border border-white/50 bg-white/15 px-8 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/25"
-          >
+          <Link href="/contact" className="btn btn-secondary px-8">
             Request a Quote
           </Link>
         </div>
@@ -65,12 +55,12 @@ export default function HomePage() {
               key={stat.label}
               className="glass-panel-soft w-full px-5 py-4 sm:w-[calc((100%-3rem)/3)]"
             >
-              <p className="text-xs font-semibold tracking-widest text-lake-700 uppercase">
+              <p className="text-xs font-semibold tracking-widest text-lake-on-dark uppercase">
                 {stat.label}
               </p>
               <p className="mt-1 font-display text-lg font-semibold text-navy-900">
                 {stat.value === "Call for price" ? (
-                  <a href={siteConfig.phoneHref} className="transition hover:underline">
+                  <a href={siteConfig.phoneHref} className="inline-flex min-h-12 items-center transition hover:underline">
                     {stat.value}
                   </a>
                 ) : (
@@ -94,7 +84,7 @@ export default function HomePage() {
             {services.map((service) => (
               <article
                 key={service.title}
-                className="glass-panel w-full p-6 transition hover:-translate-y-0.5 sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)]"
+                className="glass-panel card-interactive w-full p-6 sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)]"
               >
                 <span className="text-3xl" aria-hidden="true">
                   {service.icon}
@@ -102,7 +92,7 @@ export default function HomePage() {
                 <h3 className="mt-4 font-display text-xl font-semibold text-navy-900">
                   {service.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">
+                <p className="mt-2 text-base leading-relaxed text-slate-700">
                   {service.description}
                 </p>
               </article>
@@ -110,7 +100,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 text-center">
-            <Link href="/services" className="link-on-image text-sm">
+            <Link href="/services" className="link-on-image text-base">
               Explore all services →
             </Link>
           </div>
@@ -137,10 +127,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 text-center">
-            <Link
-              href="/packages"
-              className="inline-flex items-center justify-center rounded-full bg-gold-500 px-8 py-3.5 text-sm font-semibold text-navy-950 transition hover:bg-gold-400"
-            >
+            <Link href="/packages" className="btn btn-primary px-8">
               See All Packages & Add-Ons
             </Link>
           </div>
@@ -170,7 +157,7 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
-              <Link href="/about" className="link-on-image mt-8 inline-flex text-sm">
+              <Link href="/about" className="link-on-image mt-8 inline-flex text-base">
                 Learn more about us →
               </Link>
             </div>
@@ -182,7 +169,7 @@ export default function HomePage() {
               <p className="font-display text-2xl leading-snug font-medium text-navy-900 sm:text-3xl">
                 One wedding per day. Outdoor-ready audio. Clear planning from inquiry to pack-out.
               </p>
-              <p className="mt-6 text-sm leading-relaxed text-slate-700">
+              <p className="mt-6 text-base leading-relaxed text-slate-700">
                 We book Tahoe and Reno celebrations with licensed coverage in California and Nevada — one wedding per day, prepared for outdoor venues.
               </p>
             </div>
@@ -201,7 +188,7 @@ export default function HomePage() {
             {commitmentPoints.map((item) => (
               <article
                 key={item.title}
-                className="glass-panel flex w-full flex-col p-6 sm:w-[calc(50%-0.75rem)] sm:p-8 md:w-[calc((100%-3rem)/3)]"
+                className="glass-panel card-interactive flex w-full flex-col p-6 sm:w-[calc(50%-0.75rem)] sm:p-8 md:w-[calc((100%-3rem)/3)]"
               >
                 <h3 className="font-display text-xl font-semibold text-navy-900">
                   {item.title}
@@ -220,7 +207,7 @@ export default function HomePage() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-panel-soft rounded-full px-4 py-2 text-sm font-medium text-slate-700 transition hover:text-navy-900"
+                  className="glass-panel-soft inline-flex min-h-11 items-center rounded-full px-4 py-2 text-base font-medium text-slate-700 transition hover:text-navy-900"
                 >
                   {link.label}
                 </a>
@@ -235,45 +222,36 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="glass-panel grid gap-8 p-6 sm:grid-cols-2 sm:p-8 lg:p-10">
             <div>
-              <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
+              <p className="text-xs font-semibold tracking-widest text-gold-on-dark uppercase">
                 Nightlife &amp; karaoke
               </p>
               <h2 className="mt-2 font-display text-2xl font-semibold text-navy-900 sm:text-3xl">
                 Clubs and karaoke book on Kronikly Late
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+              <p className="mt-3 text-base leading-relaxed text-slate-700">
                 Weddings stay on I DJ Events. For nightclubs, karaoke, residencies,
                 and late-night sets, book on Kronikly Late — same DJ, clear path.
               </p>
-              <Link
-                href="/nightlife"
-                className="mt-6 inline-flex rounded-full bg-navy-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-navy-800"
-              >
+              <Link href="/nightlife" className="btn btn-navy mt-6">
                 Book Nightlife
               </Link>
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
+              <p className="text-xs font-semibold tracking-widest text-gold-on-dark uppercase">
                 Weddings &amp; receptions
               </p>
               <h2 className="mt-2 font-display text-2xl font-semibold text-navy-900 sm:text-3xl">
                 Tahoe packages — call for price
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+              <p className="mt-3 text-base leading-relaxed text-slate-700">
                 Ceremony sound, MC hosting, lighting, and reception energy —
                 request a quote or browse packages for your date and venue.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href="/contact"
-                  className="inline-flex rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-navy-950 transition hover:bg-gold-400"
-                >
+                <Link href="/contact" className="btn btn-primary">
                   Request a Quote
                 </Link>
-                <Link
-                  href="/packages"
-                  className="inline-flex rounded-full border border-navy-900/20 bg-white/40 px-6 py-3 text-sm font-semibold text-navy-900 transition hover:bg-white/70"
-                >
+                <Link href="/packages" className="btn btn-ghost">
                   View Packages
                 </Link>
               </div>
